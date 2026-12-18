@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.joblib
+*.pt
+*.onnx
+*.db
+*.log
+data/raw/
+data/interim/
+data/processed/
+data/frozen/
+!**/.gitkeep
