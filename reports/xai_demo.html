@@ -1,0 +1,27 @@
+<!doctype html><html lang="vi"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQLi Guard · Giải thích dự đoán</title>
+<style>
+body{background:#edf3f5;color:#163342;font:16px/1.55 'Segoe UI',sans-serif;margin:0}
+main{max-width:960px;margin:5vh auto;padding:16px}article{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr))}
+section{padding:24px;border-radius:16px;background:white;border:1px solid #d5e1e6}
+h1,h2{margin:6px 0}small,footer{color:#466372}b{color:#134e60}
+pre{padding:30px 0 14px;font-size:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+span{position:relative;padding:5px 0}span:hover:after,span:focus:after{content:attr(data-v);position:absolute;bottom:100%;left:0;background:#102f41;color:white;padding:4px;font-size:14px}
+em{font-style:normal;padding:2px 6px;border-radius:4px}
+</style><main><b>SQLi Guard / Cascade 0,2–0,8</b><h1>Vì sao mô hình cảnh báo?</h1>
+<p>Bốn ví dụ minh họa do AI soạn, không dùng để đánh giá. Một câu hỏi hợp lệ về SQL cũng có thể bị cảnh báo.</p>
+<p>Rê chuột hoặc dùng Tab trên chuỗi đã chuẩn hóa.
+<em style="background:#fe9a71">Cam · tăng điểm SQLi</em>
+<em style="background:#45c5b9">Xanh · giảm điểm SQLi</em></p>
+<p>Độ đậm được tính riêng trên mỗi thẻ. LR chia đều đóng góp của cụm ký tự cho các vị trí.
+CNN so sánh điểm gốc với điểm sau khi che bằng mã ký tự lạ. Đây là dấu hiệu mô hình sử dụng, không xác nhận ý định người nhập.</p>
+<article><section><small>LR · đóng góp vào logit</small><h2>O’Brien</h2>
+    <b>Không cảnh báo · điểm 0.1044</b>
+    <pre><span tabindex="0" data-v="+0.00000" style="background:rgba(69,197,185,0.000)">o</span><span tabindex="0" data-v="+0.00000" style="background:rgba(69,197,185,0.000)">&#x27;</span><span tabindex="0" data-v="-0.01842" style="background:rgba(69,197,185,0.220)">b</span><span tabindex="0" data-v="-0.06067" style="background:rgba(69,197,185,0.724)">r</span><span tabindex="0" data-v="-0.08379" style="background:rgba(69,197,185,1.000)">i</span><span tabindex="0" data-v="-0.06675" style="background:rgba(69,197,185,0.797)">e</span><span tabindex="0" data-v="-0.03234" style="background:rgba(69,197,185,0.386)">n</span></pre><footer>Logit gốc -1.8871 · tổng đóng góp -0.2620</footer></section><section><small>LR · đóng góp vào logit</small><h2>SELECT</h2>
+    <b>Cảnh báo · điểm 0.9507</b>
+    <pre><span tabindex="0" data-v="+0.47927" style="background:rgba(254,154,113,0.400)">s</span><span tabindex="0" data-v="+0.89116" style="background:rgba(254,154,113,0.743)">e</span><span tabindex="0" data-v="+1.19893" style="background:rgba(254,154,113,1.000)">l</span><span tabindex="0" data-v="+1.11619" style="background:rgba(254,154,113,0.931)">e</span><span tabindex="0" data-v="+0.79901" style="background:rgba(254,154,113,0.666)">c</span><span tabindex="0" data-v="+0.36210" style="background:rgba(254,154,113,0.302)">t</span></pre><footer>Logit gốc -1.8871 · tổng đóng góp +4.8467</footer></section><section><small>Char-CNN · thay đổi điểm khi che</small><h2>SELECT là gì?</h2>
+    <b>Cảnh báo · điểm 0.6045</b>
+    <pre><span tabindex="0" data-v="+0.43712" style="background:rgba(254,154,113,1.000)">selec</span><span tabindex="0" data-v="-0.37426" style="background:rgba(69,197,185,0.856)">t là </span><span tabindex="0" data-v="-0.35298" style="background:rgba(69,197,185,0.808)">gì?</span></pre><footer>Che từng đoạn tối đa 5 ký tự. Các mức thay đổi không cộng dồn.</footer></section><section><small>Char-CNN · thay đổi điểm khi che</small><h2>select a book</h2>
+    <b>Không cảnh báo · điểm 0.3865</b>
+    <pre><span tabindex="0" data-v="+0.36386" style="background:rgba(254,154,113,0.595)">selec</span><span tabindex="0" data-v="-0.61148" style="background:rgba(69,197,185,1.000)">t a b</span><span tabindex="0" data-v="-0.29612" style="background:rgba(69,197,185,0.484)">ook</span></pre><footer>Che từng đoạn tối đa 5 ký tự. Các mức thay đổi không cộng dồn.</footer></section></article></main></html>

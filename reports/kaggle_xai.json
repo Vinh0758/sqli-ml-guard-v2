@@ -1,0 +1,23 @@
+{
+  "dataset": "Kaggle validation",
+  "routing": [
+    0.2,
+    0.8
+  ],
+  "matched": 759,
+  "methods": {
+    "cnn_occlusion": 59,
+    "linear_logit": 700
+  },
+  "max_lr_score_error": 1.3322676295501878e-15,
+  "ms_including_decision": {
+    "lr": {
+      "p50": 3.733199991984293,
+      "p95": 8.077419977053069
+    },
+    "cnn": {
+      "p50": 6.558799999766052,
+      "p95": 11.683569994056587
+    }
+  }
+}

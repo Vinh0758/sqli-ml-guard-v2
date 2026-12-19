@@ -117,3 +117,22 @@ fixed và introduced đếm lỗi được sửa và lỗi mới so với LR. Kh
 rồi đo từng đầu vào theo cùng thứ tự ngẫu nhiên một lần, không tính HTTP
 hay tải trọng số. Thời gian phụ thuộc tải máy. Không suy ra hiệu năng triển khai
 hoặc chọn ngưỡng chặn từ lần đo này.
+
+## Bước 60 — Giải thích quyết định nhị phân
+
+Mở `reports/xai_demo.html` bằng trình duyệt để xem bốn ví dụ minh họa do AI soạn.
+Dùng chuột hoặc phím Tab để đọc đóng góp tại mỗi vị trí. Tạo lại bằng
+`python scripts/60_explain.py` sau bước 30 và 40, dùng khoảng LR 0,2–0,8
+như một cấu hình nghiên cứu. Không cần chạy máy chủ.
+
+Hàm `sqliguard.explain.explain(cascade, text)` trả vị trí trên chuỗi chuẩn hóa,
+đầu gồm và cuối không gồm, giới hạn 1.000 ký tự sau chuẩn hóa. Với LR, mỗi
+trọng số nhân TF-IDF được chia đều theo số lần xuất hiện và độ dài cụm ký tự.
+Cộng các đóng góp với hệ số chặn thu được logit. Với CNN, giữ nguyên tầng
+quyết định và thay từng đoạn không chồng lấn dài tối đa 5 ký tự bằng mã UNK.
+Hiệu điểm phụ thuộc cách che, có thể chịu ảnh hưởng của tương tác giữa các
+đoạn, không cộng được như LR. Không giải thích đầu phân loại loại tấn công.
+
+Báo cáo `reports/kaggle_xai.json` đo thời gian quyết định kèm giải thích,
+từng mẫu trên CPU, chưa gồm HTTP. Kiểm tra tính nhất quán không chứng minh
+nhãn đúng hay quan hệ nhân quả. Chỉ dùng cho phân tích nội bộ.

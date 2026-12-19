@@ -16,3 +16,4 @@
 | 2026-12-19 | Rà 464 mẫu Zenodo bằng quy tắc do AI hỗ trợ | Chưa xác minh nhãn thủ công. Tách 47 mẫu rà ngẫu nhiên, giữ ngoài train và frozen. Không sửa mô hình theo nhóm này. |
 | 2026-12-19 | Thử nghiệm Char-CNN đa nhiệm đầu tiên, cấu hình trong README | Cùng tập Kaggle với bước 30. Char-CNN báo nhầm 3, bỏ sót 1. SVM bỏ sót 1 mẫu khác. Chưa đủ căn cứ chọn cascade. Không dùng frozen hoặc Gold. |
 | 2026-12-19 | So sánh ba khoảng chuyển tầng LR sang CNN trên validation | Khoảng 0,2–0,8 chuyển 59 mẫu, có cùng số lỗi với SVM. Chưa thấy lợi thế tốc độ so với CNN chạy riêng. Giữ nguyên cấu hình API và frozen. |
+| 2026-12-19 | XAI cho quyết định nhị phân Cascade 0,2–0,8 | Đối chiếu 759 mẫu validation. Câu hỏi minh họa SELECT là gì? bị cảnh báo. Chưa chỉnh mô hình hoặc ngưỡng theo ví dụ này. |
