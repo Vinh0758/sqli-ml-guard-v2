@@ -1,0 +1,29 @@
+{
+  "usage": "exploratory only, no ground truth",
+  "alerts_transactions": 4342,
+  "sha256": {
+    "zenodo_17178461.zip": "3c4c976f58cd2da61a543a237ede770529ceee59cdb09295a5998d420a8b30b8",
+    "lazada_babies_toys.json": "56cd58e54fc94583051db3b8fde46c313153ad85c0fd663ac153ce27e80c90c2"
+  },
+  "zenodo_get": {
+    "rows": 1066,
+    "distinct_in_scope": 465,
+    "rows_outside_kaggle": 464,
+    "groups": 385,
+    "both_flag": 276,
+    "lr_only": 0,
+    "svm_only": 113,
+    "neither": 75
+  },
+  "lazada": {
+    "rows": 12300,
+    "distinct_in_scope": 11322,
+    "rows_outside_kaggle": 11322,
+    "groups": 11322,
+    "both_flag": 0,
+    "lr_only": 0,
+    "svm_only": 0,
+    "neither": 11322
+  },
+  "shared_groups": 0
+}

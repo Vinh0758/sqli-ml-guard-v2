@@ -1,0 +1,20 @@
+{
+  "engine": "SQLite",
+  "query": "SELECT name FROM products WHERE name = ?",
+  "all": {
+    "total": 464,
+    "exact_behavior": 464,
+    "catalog_matches": 0
+  },
+  "subset": {
+    "total": 47,
+    "exact_behavior": 47,
+    "catalog_matches": 0
+  },
+  "controls": {
+    "total": 4,
+    "exact_behavior": 4,
+    "catalog_matches": 4
+  },
+  "scope": "Exact equality only. No labels inferred."
+}

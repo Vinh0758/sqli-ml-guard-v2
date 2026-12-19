@@ -1,0 +1,10 @@
+evidence,reason,00,01,11,All
+probable,conditional_expression,4,38,34,76
+strong,combined_query,3,18,30,51
+strong,delay_context,14,39,195,248
+strong,metadata_query,0,0,7,7
+strong,xml_expression,4,8,2,14
+uncertain,insufficient,11,2,0,13
+uncertain,markup_like,37,1,0,38
+uncertain,partial_structure,2,7,8,17
+All,,75,113,276,464

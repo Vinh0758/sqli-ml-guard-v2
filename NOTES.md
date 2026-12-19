@@ -7,3 +7,10 @@
 | 2026-12-18 | Web FastAPI + HTML/JS, kèm extension Chrome | Sinh viên chọn |
 | 2026-12-18 | Vị trí kiểm tra: query và JSON body; header/cookie/path nếu còn thời gian | Khớp đề cương đã nộp |
 | 2026-12-18 | Dữ liệu câu bình thường và nhãn loại do AI hỗ trợ | Sinh viên không có thời gian; phải khai báo và rà 10% |
+| 2026-12-19 | Chia Kaggle theo nhóm, train 80%, validation 20%, seed 42 | Sinh viên chọn. Chờ rà tay trước khi ghi tập chính thức. |
+| 2026-12-19 | Bổ sung kiểm tra nhãn mâu thuẫn trước khi chia | Bước 10 giữ dòng đầu khi loại trùng, che mất nhãn khác của s và n. Bước 11 hiển thị cả hai số đếm, giữ nguyên nhãn và trạng thái cách ly. |
+| 2026-12-19 | Đã duyệt chuyển 11 mẫu Kaggle sang cách ly theo đề xuất AI | 83 cách ly, 4 loại, 3.794 giữ nguyên. Đã ghi train/val. |
+| 2026-12-19 | Giữ riêng [Mendeley V1](https://doi.org/10.17632/sx84kj3xfz.1) của Ibrahim và Alyasiri, CC BY 4.0 | [Mục 4.1](https://fjiece.atu.edu.iq/index.php/fjiece/article/download/209/123/596) ghi nhận hai nguồn Kaggle. Chưa có frozen để kiểm tra giao nhóm. 9.015 mẫu Normal bắt đầu bằng SELECT. |
+| 2026-12-19 | Đối chứng nội bộ Kaggle | Cả 160 mẫu SQLi validation đều qua bộ lọc cấu trúc, chỉ 12/599 mẫu thường qua. Có thiên lệch chọn mẫu. Chưa chốt mô hình triển khai. |
+| 2026-12-19 | Khảo sát riêng Zenodo 17178461 và Lazada babies_toys | Đã xem dự đoán nên không dùng làm frozen. Xem reports/external_sources.md. |
+| 2026-12-19 | Rà 464 mẫu Zenodo bằng quy tắc do AI hỗ trợ | Chưa xác minh nhãn thủ công. Tách 47 mẫu rà ngẫu nhiên, giữ ngoài train và frozen. Không sửa mô hình theo nhóm này. |

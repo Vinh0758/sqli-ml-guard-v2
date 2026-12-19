@@ -1,0 +1,25 @@
+{
+  "raw": 64172,
+  "overlapping_rows": 3681,
+  "mixed_rows": 1053,
+  "candidates": 36835,
+  "groups": 33622,
+  "labels": {
+    "Normal": 18471,
+    "Malicious": 18364
+  },
+  "profile": {
+    "Malicious": {
+      "starts_select": 726,
+      "over_limit": 1,
+      "sql_structure": 18270,
+      "median_chars": 183.5
+    },
+    "Normal": {
+      "starts_select": 9015,
+      "over_limit": 4,
+      "sql_structure": 12146,
+      "median_chars": 39.0
+    }
+  }
+}

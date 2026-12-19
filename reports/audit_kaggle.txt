@@ -1,0 +1,33 @@
+Tệp: D:\DATN\data\raw\sqli.csv
+
+Dòng hợp lệ sau khi đọc UTF-16 và bỏ dòng thiếu: 4187
+
+Phân bố nhãn:
+Label
+0    3060
+1    1127
+
+Sau loại trùng và rỗng: 3881 (loại 306)
+
+Chuyển từ drop sang quarantine theo rà soát: 11
+
+Trạng thái sau làm sạch nhãn:
+Label  status
+0      drop             2
+       keep          2995
+1      drop             2
+       keep           799
+       quarantine      83
+
+Giữ lại: 3794
+
+Phân bố loại tấn công (nhãn yếu):
+type
+benign            2995
+boolean            336
+union_based        245
+other_sqli          68
+error_based         50
+time_based          46
+comment_bypass      43
+stacked             11
