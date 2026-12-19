@@ -95,3 +95,25 @@ Ma trận loại có hàng là nhãn yếu và cột là dự đoán của đầ
 160 mẫu SQLi validation, kể cả khi đầu chính bỏ sót. Không dùng kết quả này
 thay đánh giá trên Gold. Không có mẫu stacked trong validation. Chỉ số nhị phân
 dùng 2.000 lần bootstrap theo nhóm như bước 30. Chưa chọn ngưỡng triển khai.
+
+## Bước 50 — Cascade LR và Char-CNN
+
+Sau bước 30 và 40, chạy `python scripts/50_eval_cascade.py`.
+Script kiểm tra lại hai tập rồi ghi `reports/kaggle_cascade.json`.
+Tầng LR chuyển mẫu có điểm nằm trong khoảng thử nghiệm (kể cả hai đầu)
+sang Char-CNN. Mỗi tầng quyết định với ngưỡng 0,5. Điểm trả về thuộc
+mô hình đã quyết định, chưa hiệu chỉnh để so sánh giữa hai tầng.
+Chỉ có nhãn loại khi CNN quyết định mẫu là SQLi.
+
+| Khoảng LR | Mẫu qua CNN | Báo nhầm | Bỏ sót |
+|---|---:|---:|---:|
+| 0,1–0,9 | 99 | 3 | 1 |
+| 0,2–0,8 | 59 | 0 | 1 |
+| 0,3–0,7 | 41 | 0 | 6 |
+
+Thử trên 759 mẫu validation Kaggle. cnn_calls đếm số mẫu chuyển tầng.
+fixed và introduced đếm lỗi được sửa và lỗi mới so với LR. Khoảng tin cậy
+95% dùng 2.000 lần bootstrap theo nhóm. Mỗi mô hình được làm nóng 20 lượt
+rồi đo từng đầu vào theo cùng thứ tự ngẫu nhiên một lần, không tính HTTP
+hay tải trọng số. Thời gian phụ thuộc tải máy. Không suy ra hiệu năng triển khai
+hoặc chọn ngưỡng chặn từ lần đo này.
