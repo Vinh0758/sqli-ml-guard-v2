@@ -1,0 +1,148 @@
+{
+  "dataset": "Kaggle validation",
+  "split": {
+    "seed": 42,
+    "fold": 0,
+    "n_splits": 5,
+    "overlap_groups": 0,
+    "train": {
+      "rows": 3035,
+      "groups": 2979,
+      "benign": 2396,
+      "sqli": 639
+    },
+    "val": {
+      "rows": 759,
+      "groups": 739,
+      "benign": 599,
+      "sqli": 160
+    }
+  },
+  "torch": "2.16.0+cpu",
+  "seed": 42,
+  "threshold": 0.5,
+  "bootstrap_groups": 2000,
+  "epochs": 10,
+  "train_loss": [
+    0.5005757625747159,
+    0.1751906032862734,
+    0.1029789917870644,
+    0.07275737616581815,
+    0.054514161030926066,
+    0.03871317997182024,
+    0.032010228947860604,
+    0.022231993585275684,
+    0.022337679385439273,
+    0.024184592399605024
+  ],
+  "vocabulary_size": 89,
+  "binary": {
+    "tn": 596,
+    "fp": 3,
+    "fn": 1,
+    "tp": 159,
+    "precision": {
+      "value": 0.9814814814814815,
+      "ci95": [
+        0.9583270958083833,
+        1.0
+      ]
+    },
+    "recall": {
+      "value": 0.99375,
+      "ci95": [
+        0.9797297297297297,
+        1.0
+      ]
+    },
+    "f1": {
+      "value": 0.9875776397515528,
+      "ci95": [
+        0.9738562091503268,
+        0.9972148704851118
+      ]
+    },
+    "fpr": {
+      "value": 0.005008347245409015,
+      "ci95": [
+        0.0,
+        0.011667642140468223
+      ]
+    },
+    "accuracy": {
+      "value": 0.994729907773386,
+      "ci95": [
+        0.9892328398384926,
+        0.9987063807241159
+      ]
+    }
+  },
+  "weak_type_rows_true_columns_predicted": {
+    "time_based": {
+      "time_based": 10,
+      "union_based": 0,
+      "error_based": 0,
+      "stacked": 0,
+      "boolean": 0,
+      "comment_bypass": 0,
+      "other_sqli": 0
+    },
+    "union_based": {
+      "time_based": 0,
+      "union_based": 35,
+      "error_based": 0,
+      "stacked": 0,
+      "boolean": 0,
+      "comment_bypass": 0,
+      "other_sqli": 0
+    },
+    "error_based": {
+      "time_based": 0,
+      "union_based": 0,
+      "error_based": 10,
+      "stacked": 0,
+      "boolean": 0,
+      "comment_bypass": 0,
+      "other_sqli": 0
+    },
+    "stacked": {
+      "time_based": 0,
+      "union_based": 0,
+      "error_based": 0,
+      "stacked": 0,
+      "boolean": 0,
+      "comment_bypass": 0,
+      "other_sqli": 0
+    },
+    "boolean": {
+      "time_based": 0,
+      "union_based": 0,
+      "error_based": 0,
+      "stacked": 0,
+      "boolean": 79,
+      "comment_bypass": 0,
+      "other_sqli": 0
+    },
+    "comment_bypass": {
+      "time_based": 0,
+      "union_based": 1,
+      "error_based": 0,
+      "stacked": 0,
+      "boolean": 0,
+      "comment_bypass": 11,
+      "other_sqli": 0
+    },
+    "other_sqli": {
+      "time_based": 0,
+      "union_based": 0,
+      "error_based": 0,
+      "stacked": 0,
+      "boolean": 0,
+      "comment_bypass": 1,
+      "other_sqli": 13
+    }
+  },
+  "absent_validation_types": [
+    "stacked"
+  ]
+}

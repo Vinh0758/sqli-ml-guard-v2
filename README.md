@@ -77,3 +77,21 @@ ghi nhận riêng mã mẫu và lý do điều chỉnh. Không sửa CSV khi đa
 CSV xuất từ trình duyệt chỉ có mã, nhãn đã lưu, dự đoán và giải thích
 cho mẫu đã rà. LR và SVM dùng 1 cho cảnh báo, 0 cho không cảnh báo.
 Thông tin che tự động có thể chưa đầy đủ, chỉ xem tại máy cá nhân.
+
+## Bước 40 — Char-CNN đa nhiệm
+
+Cài PyTorch CPU như phần đầu README. Sau khi ghi tập ở bước 20, chạy
+`python scripts/40_train_charcnn.py`. Script kiểm tra lại nội dung hai CSV,
+học bảng ký tự từ train và lưu `models/kaggle_charcnn.pt` tại máy.
+Kết quả kiểm tra sau khi nạp lại và đánh giá nằm ở `reports/kaggle_charcnn.json`.
+
+Cấu hình thử nghiệm đầu tiên dùng seed 42, 10 epoch, batch 64, AdamW
+với tốc độ học 0,003. Mỗi ký tự được biểu diễn bằng 24 số. Ba nhánh tích chập
+có độ rộng 3, 5, 7 với 32 kênh mỗi nhánh, lấy cực đại theo vị trí và dropout 0,2.
+Tác vụ chính dùng BCE với logits, ngưỡng dự đoán 0,5 sau sigmoid.
+Tác vụ phụ dùng cross-entropy hệ số 0,3 trên các mẫu SQLi của train.
+
+Ma trận loại có hàng là nhãn yếu và cột là dự đoán của đầu phụ trên cả
+160 mẫu SQLi validation, kể cả khi đầu chính bỏ sót. Không dùng kết quả này
+thay đánh giá trên Gold. Không có mẫu stacked trong validation. Chỉ số nhị phân
+dùng 2.000 lần bootstrap theo nhóm như bước 30. Chưa chọn ngưỡng triển khai.
