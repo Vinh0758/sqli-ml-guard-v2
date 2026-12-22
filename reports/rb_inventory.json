@@ -1,0 +1,29 @@
+{
+  "sample_sha256": "588518a164c0771e84b87404d0093341938e414f12b830cd2217129baf175bb6",
+  "seed": 42,
+  "interval": [
+    0.13,
+    0.23
+  ],
+  "raw": 1030898,
+  "conflicting_subtype_rows": 540,
+  "prior_keys": 1749468,
+  "eligible_train": 5060,
+  "train_classes": {
+    "1": 5060
+  },
+  "nontrain_classes": {
+    "1": 7559
+  },
+  "excluded_nontrain": 7559,
+  "retained": 2772,
+  "by_family": {
+    "time_based": 1186,
+    "other_sqli": 997,
+    "stacked": 404,
+    "union_based": 84,
+    "boolean": 82,
+    "error_based": 19
+  },
+  "positive": 2772
+}

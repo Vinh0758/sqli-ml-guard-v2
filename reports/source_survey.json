@@ -1,0 +1,95 @@
+{
+  "threshold": 0.5,
+  "models": {
+    "42": [
+      {
+        "source": "reference",
+        "split": "unspecified",
+        "family": "reference_sql",
+        "size": 66813,
+        "sum": 5142
+      },
+      {
+        "source": "vietnamese",
+        "split": "dev",
+        "family": "utterance",
+        "size": 1948,
+        "sum": 0
+      },
+      {
+        "source": "vietnamese",
+        "split": "test",
+        "family": "utterance",
+        "size": 2840,
+        "sum": 0
+      },
+      {
+        "source": "vietnamese",
+        "split": "train",
+        "family": "utterance",
+        "size": 11003,
+        "sum": 0
+      }
+    ],
+    "43": [
+      {
+        "source": "reference",
+        "split": "unspecified",
+        "family": "reference_sql",
+        "size": 66813,
+        "sum": 5460
+      },
+      {
+        "source": "vietnamese",
+        "split": "dev",
+        "family": "utterance",
+        "size": 1948,
+        "sum": 0
+      },
+      {
+        "source": "vietnamese",
+        "split": "test",
+        "family": "utterance",
+        "size": 2840,
+        "sum": 0
+      },
+      {
+        "source": "vietnamese",
+        "split": "train",
+        "family": "utterance",
+        "size": 11003,
+        "sum": 0
+      }
+    ],
+    "44": [
+      {
+        "source": "reference",
+        "split": "unspecified",
+        "family": "reference_sql",
+        "size": 66813,
+        "sum": 5844
+      },
+      {
+        "source": "vietnamese",
+        "split": "dev",
+        "family": "utterance",
+        "size": 1948,
+        "sum": 0
+      },
+      {
+        "source": "vietnamese",
+        "split": "test",
+        "family": "utterance",
+        "size": 2840,
+        "sum": 0
+      },
+      {
+        "source": "vietnamese",
+        "split": "train",
+        "family": "utterance",
+        "size": 11003,
+        "sum": 0
+      }
+    ]
+  }
+}

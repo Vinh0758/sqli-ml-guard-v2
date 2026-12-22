@@ -1,0 +1,55 @@
+{
+  "sha256": {
+    "multi_sqli.zip": "d0eeb8ffbc1020ae030afeacc6075307e3ce9f9e281478a2e42442c536527816",
+    "sql_context.json": "280961458ccb74731104ae9af715797a0332327a33a210120a6884085a5c03f0",
+    "massive.tar.gz": "7df623fd2d300a4d235d6ee5bd396c9a28258d3a0ccb29abdb054506eba153f8"
+  },
+  "prior_keys": 714049,
+  "raw": 133405,
+  "retained": 82604,
+  "sources": {
+    "multi": {
+      "raw": 38307,
+      "invalid": 1,
+      "prior_rows": 38307,
+      "conflict_rows": 217,
+      "retained": 0,
+      "by_family": {},
+      "by_split": {},
+      "outside_prior_templates": 0,
+      "distinct_templates": 0
+    },
+    "reference": {
+      "raw": 78577,
+      "invalid": 0,
+      "prior_rows": 2,
+      "conflict_rows": 0,
+      "retained": 66813,
+      "by_family": {
+        "reference_sql": 66813
+      },
+      "by_split": {
+        "unspecified": 66813
+      },
+      "outside_prior_templates": 61120,
+      "distinct_templates": 7695
+    },
+    "vietnamese": {
+      "raw": 16521,
+      "invalid": 0,
+      "prior_rows": 34,
+      "conflict_rows": 0,
+      "retained": 15791,
+      "by_family": {
+        "utterance": 15791
+      },
+      "by_split": {
+        "train": 11003,
+        "test": 2840,
+        "dev": 1948
+      },
+      "outside_prior_templates": 3858,
+      "distinct_templates": 3458
+    }
+  }
+}
