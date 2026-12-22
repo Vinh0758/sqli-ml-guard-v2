@@ -1,0 +1,541 @@
+{
+  "kaggle": {
+    "n": 375,
+    "positives": 79,
+    "seeds": [
+      {
+        "high_tp": 78,
+        "high_fp": 0,
+        "review_tp": 0,
+        "review_fp": 0,
+        "missed": 1,
+        "families": {
+          "boolean": {
+            "n": 40,
+            "review": 0,
+            "missed": 1
+          },
+          "comment_bypass": {
+            "n": 5,
+            "review": 0,
+            "missed": 0
+          },
+          "error_based": {
+            "n": 1,
+            "review": 0,
+            "missed": 0
+          },
+          "other_sqli": {
+            "n": 8,
+            "review": 0,
+            "missed": 0
+          },
+          "time_based": {
+            "n": 5,
+            "review": 0,
+            "missed": 0
+          },
+          "union_based": {
+            "n": 20,
+            "review": 0,
+            "missed": 0
+          }
+        },
+        "brier_before": 0.0031461718802993925,
+        "brier_after": 0.0008316620596043412
+      },
+      {
+        "high_tp": 78,
+        "high_fp": 0,
+        "review_tp": 0,
+        "review_fp": 0,
+        "missed": 1,
+        "families": {
+          "boolean": {
+            "n": 40,
+            "review": 0,
+            "missed": 1
+          },
+          "comment_bypass": {
+            "n": 5,
+            "review": 0,
+            "missed": 0
+          },
+          "error_based": {
+            "n": 1,
+            "review": 0,
+            "missed": 0
+          },
+          "other_sqli": {
+            "n": 8,
+            "review": 0,
+            "missed": 0
+          },
+          "time_based": {
+            "n": 5,
+            "review": 0,
+            "missed": 0
+          },
+          "union_based": {
+            "n": 20,
+            "review": 0,
+            "missed": 0
+          }
+        },
+        "brier_before": 0.004981940439147923,
+        "brier_after": 0.001327632690551808
+      },
+      {
+        "high_tp": 78,
+        "high_fp": 0,
+        "review_tp": 0,
+        "review_fp": 0,
+        "missed": 1,
+        "families": {
+          "boolean": {
+            "n": 40,
+            "review": 0,
+            "missed": 1
+          },
+          "comment_bypass": {
+            "n": 5,
+            "review": 0,
+            "missed": 0
+          },
+          "error_based": {
+            "n": 1,
+            "review": 0,
+            "missed": 0
+          },
+          "other_sqli": {
+            "n": 8,
+            "review": 0,
+            "missed": 0
+          },
+          "time_based": {
+            "n": 5,
+            "review": 0,
+            "missed": 0
+          },
+          "union_based": {
+            "n": 20,
+            "review": 0,
+            "missed": 0
+          }
+        },
+        "brier_before": 0.0046855942726044915,
+        "brier_after": 0.001254387706749236
+      }
+    ],
+    "mean": {
+      "high_tp": 78.0,
+      "high_fp": 0.0,
+      "review_tp": 0.0,
+      "review_fp": 0.0,
+      "missed": 1.0,
+      "brier_before": 0.004271235530683936,
+      "brier_after": 0.001137894152301795
+    }
+  },
+  "rb": {
+    "n": 89041,
+    "positives": 23668,
+    "seeds": [
+      {
+        "high_tp": 23668,
+        "high_fp": 0,
+        "review_tp": 0,
+        "review_fp": 0,
+        "missed": 0,
+        "families": {
+          "boolean": {
+            "n": 2015,
+            "review": 0,
+            "missed": 0
+          },
+          "error_based": {
+            "n": 546,
+            "review": 0,
+            "missed": 0
+          },
+          "other_sqli": {
+            "n": 4296,
+            "review": 0,
+            "missed": 0
+          },
+          "stacked": {
+            "n": 6635,
+            "review": 0,
+            "missed": 0
+          },
+          "time_based": {
+            "n": 4782,
+            "review": 0,
+            "missed": 0
+          },
+          "union_based": {
+            "n": 5394,
+            "review": 0,
+            "missed": 0
+          }
+        },
+        "brier_before": 5.052331433514457e-07,
+        "brier_after": 4.2600158167737126e-05
+      },
+      {
+        "high_tp": 23668,
+        "high_fp": 0,
+        "review_tp": 0,
+        "review_fp": 0,
+        "missed": 0,
+        "families": {
+          "boolean": {
+            "n": 2015,
+            "review": 0,
+            "missed": 0
+          },
+          "error_based": {
+            "n": 546,
+            "review": 0,
+            "missed": 0
+          },
+          "other_sqli": {
+            "n": 4296,
+            "review": 0,
+            "missed": 0
+          },
+          "stacked": {
+            "n": 6635,
+            "review": 0,
+            "missed": 0
+          },
+          "time_based": {
+            "n": 4782,
+            "review": 0,
+            "missed": 0
+          },
+          "union_based": {
+            "n": 5394,
+            "review": 0,
+            "missed": 0
+          }
+        },
+        "brier_before": 4.873735994936267e-07,
+        "brier_after": 3.9349596037944714e-05
+      },
+      {
+        "high_tp": 23668,
+        "high_fp": 0,
+        "review_tp": 0,
+        "review_fp": 0,
+        "missed": 0,
+        "families": {
+          "boolean": {
+            "n": 2015,
+            "review": 0,
+            "missed": 0
+          },
+          "error_based": {
+            "n": 546,
+            "review": 0,
+            "missed": 0
+          },
+          "other_sqli": {
+            "n": 4296,
+            "review": 0,
+            "missed": 0
+          },
+          "stacked": {
+            "n": 6635,
+            "review": 0,
+            "missed": 0
+          },
+          "time_based": {
+            "n": 4782,
+            "review": 0,
+            "missed": 0
+          },
+          "union_based": {
+            "n": 5394,
+            "review": 0,
+            "missed": 0
+          }
+        },
+        "brier_before": 1.5737190951527863e-07,
+        "brier_after": 2.5596166457288512e-05
+      }
+    ],
+    "mean": {
+      "high_tp": 23668.0,
+      "high_fp": 0.0,
+      "review_tp": 0.0,
+      "review_fp": 0.0,
+      "missed": 0.0,
+      "brier_before": 3.833262174534503e-07,
+      "brier_after": 3.584864022099012e-05
+    }
+  },
+  "mendeley": {
+    "n": 18588,
+    "positives": 9279,
+    "seeds": [
+      {
+        "high_tp": 8478,
+        "high_fp": 375,
+        "review_tp": 128,
+        "review_fp": 83,
+        "missed": 673,
+        "families": {
+          "boolean": {
+            "n": 2935,
+            "review": 51,
+            "missed": 328
+          },
+          "comment_bypass": {
+            "n": 964,
+            "review": 12,
+            "missed": 90
+          },
+          "error_based": {
+            "n": 1165,
+            "review": 1,
+            "missed": 8
+          },
+          "other_sqli": {
+            "n": 382,
+            "review": 14,
+            "missed": 104
+          },
+          "stacked": {
+            "n": 231,
+            "review": 3,
+            "missed": 25
+          },
+          "time_based": {
+            "n": 1801,
+            "review": 15,
+            "missed": 56
+          },
+          "union_based": {
+            "n": 1801,
+            "review": 32,
+            "missed": 62
+          }
+        },
+        "brier_before": 0.058226181802602486,
+        "brier_after": 0.05129539279279542
+      },
+      {
+        "high_tp": 8346,
+        "high_fp": 338,
+        "review_tp": 113,
+        "review_fp": 68,
+        "missed": 820,
+        "families": {
+          "boolean": {
+            "n": 2935,
+            "review": 41,
+            "missed": 387
+          },
+          "comment_bypass": {
+            "n": 964,
+            "review": 7,
+            "missed": 101
+          },
+          "error_based": {
+            "n": 1165,
+            "review": 5,
+            "missed": 12
+          },
+          "other_sqli": {
+            "n": 382,
+            "review": 8,
+            "missed": 115
+          },
+          "stacked": {
+            "n": 231,
+            "review": 3,
+            "missed": 24
+          },
+          "time_based": {
+            "n": 1801,
+            "review": 11,
+            "missed": 89
+          },
+          "union_based": {
+            "n": 1801,
+            "review": 38,
+            "missed": 92
+          }
+        },
+        "brier_before": 0.06512211782736357,
+        "brier_after": 0.05386283160821428
+      },
+      {
+        "high_tp": 8379,
+        "high_fp": 302,
+        "review_tp": 135,
+        "review_fp": 70,
+        "missed": 765,
+        "families": {
+          "boolean": {
+            "n": 2935,
+            "review": 58,
+            "missed": 371
+          },
+          "comment_bypass": {
+            "n": 964,
+            "review": 11,
+            "missed": 94
+          },
+          "error_based": {
+            "n": 1165,
+            "review": 2,
+            "missed": 8
+          },
+          "other_sqli": {
+            "n": 382,
+            "review": 10,
+            "missed": 110
+          },
+          "stacked": {
+            "n": 231,
+            "review": 9,
+            "missed": 23
+          },
+          "time_based": {
+            "n": 1801,
+            "review": 16,
+            "missed": 72
+          },
+          "union_based": {
+            "n": 1801,
+            "review": 29,
+            "missed": 87
+          }
+        },
+        "brier_before": 0.061992925309120095,
+        "brier_after": 0.050313016950786
+      }
+    ],
+    "mean": {
+      "high_tp": 8401.0,
+      "high_fp": 338.3333333333333,
+      "review_tp": 125.33333333333333,
+      "review_fp": 73.66666666666667,
+      "missed": 752.6666666666666,
+      "brier_before": 0.06178040831302872,
+      "brier_after": 0.05182374711726523
+    }
+  },
+  "http_params": {
+    "n": 773,
+    "positives": 773,
+    "seeds": [
+      {
+        "high_tp": 717,
+        "high_fp": 0,
+        "review_tp": 9,
+        "review_fp": 0,
+        "missed": 47
+      },
+      {
+        "high_tp": 714,
+        "high_fp": 0,
+        "review_tp": 13,
+        "review_fp": 0,
+        "missed": 46
+      },
+      {
+        "high_tp": 709,
+        "high_fp": 0,
+        "review_tp": 14,
+        "review_fp": 0,
+        "missed": 50
+      }
+    ],
+    "mean": {
+      "high_tp": 713.3333333333334,
+      "high_fp": 0.0,
+      "review_tp": 12.0,
+      "review_fp": 0.0,
+      "missed": 47.666666666666664
+    }
+  },
+  "http": {
+    "n": 576,
+    "positives": 73,
+    "seeds": [
+      {
+        "high_tp": 45,
+        "high_fp": 48,
+        "review_tp": 1,
+        "review_fp": 35,
+        "missed": 27
+      },
+      {
+        "high_tp": 45,
+        "high_fp": 30,
+        "review_tp": 1,
+        "review_fp": 20,
+        "missed": 27
+      },
+      {
+        "high_tp": 45,
+        "high_fp": 34,
+        "review_tp": 0,
+        "review_fp": 25,
+        "missed": 28
+      }
+    ],
+    "mean": {
+      "high_tp": 45.0,
+      "high_fp": 37.333333333333336,
+      "review_tp": 0.6666666666666666,
+      "review_fp": 26.666666666666668,
+      "missed": 27.333333333333332
+    }
+  },
+  "superviz": {
+    "n": 41450,
+    "positives": 3573,
+    "seeds": [
+      {
+        "high_tp": 3294,
+        "high_fp": 8403,
+        "review_tp": 32,
+        "review_fp": 1412,
+        "missed": 247,
+        "brier_before": 0.14417554375788003,
+        "brier_after": 0.19075777751335304
+      },
+      {
+        "high_tp": 3227,
+        "high_fp": 7560,
+        "review_tp": 37,
+        "review_fp": 1080,
+        "missed": 309,
+        "brier_before": 0.11958531752034421,
+        "brier_after": 0.15972548071751116
+      },
+      {
+        "high_tp": 3228,
+        "high_fp": 6901,
+        "review_tp": 43,
+        "review_fp": 980,
+        "missed": 302,
+        "brier_before": 0.10713803546317105,
+        "brier_after": 0.14356417254533282
+      }
+    ],
+    "mean": {
+      "high_tp": 3249.6666666666665,
+      "high_fp": 7621.333333333333,
+      "review_tp": 37.333333333333336,
+      "review_fp": 1157.3333333333333,
+      "missed": 286.0,
+      "brier_before": 0.1236329655804651,
+      "brier_after": 0.16468247692539903
+    }
+  }
+}
