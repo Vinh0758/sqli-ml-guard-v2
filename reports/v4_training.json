@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "train": 19035,
+  "families": {
+    "benign": 12396,
+    "union_based": 1718,
+    "stacked": 1663,
+    "time_based": 1231,
+    "other_sqli": 1070,
+    "boolean": 733,
+    "error_based": 193,
+    "comment_bypass": 31
+  },
+  "train_sha256": "1457f9b9d62f89c26da59d0b574856b14e889659e3b264069fdce5acd2bc6bee",
+  "parent_sha256": "3d053449bac11e70794a510717fb49a4f2a88996e1c200b6420e8defa0ee6d4b",
+  "model_sha256": "84382844fe24d3dbfd4809b658d92aeb1e4e601a4d7ee9e39ae3e89880e8ceee",
+  "epochs": [
+    {
+      "loss": 0.0074347818451355,
+      "draws": {
+        "benign": 12470,
+        "union_based": 1356,
+        "stacked": 1352,
+        "time_based": 1199,
+        "other_sqli": 1077,
+        "boolean": 982,
+        "error_based": 501,
+        "comment_bypass": 98
+      }
+    },
+    {
+      "loss": 0.006237888923147877,
+      "draws": {
+        "benign": 12379,
+        "union_based": 1448,
+        "stacked": 1392,
+        "time_based": 1229,
+        "other_sqli": 1124,
+        "boolean": 874,
+        "error_based": 498,
+        "comment_bypass": 91
+      }
+    },
+    {
+      "loss": 0.006398748073373151,
+      "draws": {
+        "benign": 12437,
+        "stacked": 1403,
+        "union_based": 1376,
+        "time_based": 1223,
+        "other_sqli": 1148,
+        "boolean": 936,
+        "error_based": 440,
+        "comment_bypass": 72
+      }
+    },
+    {
+      "loss": 0.005153509372300247,
+      "draws": {
+        "benign": 12452,
+        "union_based": 1466,
+        "stacked": 1398,
+        "time_based": 1212,
+        "other_sqli": 1079,
+        "boolean": 882,
+        "error_based": 434,
+        "comment_bypass": 112
+      }
+    }
+  ],
+  "lr": 0.0005,
+  "torch": "2.16.0+cpu"
+}

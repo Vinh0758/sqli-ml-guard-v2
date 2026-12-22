@@ -1,0 +1,320 @@
+{
+  "kaggle": {
+    "v2": {
+      "n": 375,
+      "fp": 0,
+      "fn": 1,
+      "tp": 78,
+      "tn": 296,
+      "f1": 0.9936305732484076,
+      "families": {
+        "time_based": {
+          "n": 5,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 5
+        },
+        "union_based": {
+          "n": 20,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 20
+        },
+        "error_based": {
+          "n": 1,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 1
+        },
+        "stacked": {
+          "n": 0,
+          "missed": 0,
+          "recall": null,
+          "correct_type": 0
+        },
+        "boolean": {
+          "n": 40,
+          "missed": 1,
+          "recall": 0.975,
+          "correct_type": 39
+        },
+        "comment_bypass": {
+          "n": 5,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 4
+        },
+        "other_sqli": {
+          "n": 8,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 6
+        }
+      }
+    },
+    "v4": {
+      "n": 375,
+      "fp": 0,
+      "fn": 1,
+      "tp": 78,
+      "tn": 296,
+      "f1": 0.9936305732484076,
+      "families": {
+        "time_based": {
+          "n": 5,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 5
+        },
+        "union_based": {
+          "n": 20,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 19
+        },
+        "error_based": {
+          "n": 1,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 1
+        },
+        "stacked": {
+          "n": 0,
+          "missed": 0,
+          "recall": null,
+          "correct_type": 0
+        },
+        "boolean": {
+          "n": 40,
+          "missed": 1,
+          "recall": 0.975,
+          "correct_type": 39
+        },
+        "comment_bypass": {
+          "n": 5,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 5
+        },
+        "other_sqli": {
+          "n": 8,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 7
+        }
+      }
+    }
+  },
+  "rb": {
+    "v2": {
+      "n": 89041,
+      "fp": 1,
+      "fn": 0,
+      "tp": 23668,
+      "tn": 65372,
+      "f1": 0.9999788748758899,
+      "families": {
+        "time_based": {
+          "n": 4782,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 4781
+        },
+        "union_based": {
+          "n": 5394,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 5351
+        },
+        "error_based": {
+          "n": 546,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 544
+        },
+        "stacked": {
+          "n": 6635,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 6514
+        },
+        "boolean": {
+          "n": 2015,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 2015
+        },
+        "comment_bypass": {
+          "n": 0,
+          "missed": 0,
+          "recall": null,
+          "correct_type": 0
+        },
+        "other_sqli": {
+          "n": 4296,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 4274
+        }
+      }
+    },
+    "v4": {
+      "n": 89041,
+      "fp": 2,
+      "fn": 0,
+      "tp": 23668,
+      "tn": 65371,
+      "f1": 0.9999577506443027,
+      "families": {
+        "time_based": {
+          "n": 4782,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 4781
+        },
+        "union_based": {
+          "n": 5394,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 5380
+        },
+        "error_based": {
+          "n": 546,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 544
+        },
+        "stacked": {
+          "n": 6635,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 6567
+        },
+        "boolean": {
+          "n": 2015,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 2015
+        },
+        "comment_bypass": {
+          "n": 0,
+          "missed": 0,
+          "recall": null,
+          "correct_type": 0
+        },
+        "other_sqli": {
+          "n": 4296,
+          "missed": 0,
+          "recall": 1.0,
+          "correct_type": 4243
+        }
+      }
+    }
+  },
+  "mendeley": {
+    "v2": {
+      "n": 18588,
+      "fp": 699,
+      "fn": 1318,
+      "tp": 7961,
+      "tn": 8610,
+      "f1": 0.8875634093316238,
+      "families": {
+        "time_based": {
+          "n": 1801,
+          "missed": 134,
+          "recall": 0.9255968906163242,
+          "correct_type": 1116
+        },
+        "union_based": {
+          "n": 1801,
+          "missed": 250,
+          "recall": 0.861188228761799,
+          "correct_type": 977
+        },
+        "error_based": {
+          "n": 1165,
+          "missed": 22,
+          "recall": 0.9811158798283262,
+          "correct_type": 291
+        },
+        "stacked": {
+          "n": 231,
+          "missed": 32,
+          "recall": 0.8614718614718615,
+          "correct_type": 3
+        },
+        "boolean": {
+          "n": 2935,
+          "missed": 589,
+          "recall": 0.7993185689948893,
+          "correct_type": 490
+        },
+        "comment_bypass": {
+          "n": 964,
+          "missed": 167,
+          "recall": 0.8267634854771784,
+          "correct_type": 48
+        },
+        "other_sqli": {
+          "n": 382,
+          "missed": 124,
+          "recall": 0.675392670157068,
+          "correct_type": 132
+        }
+      }
+    },
+    "v4": {
+      "n": 18588,
+      "fp": 719,
+      "fn": 1001,
+      "tp": 8278,
+      "tn": 8590,
+      "f1": 0.9058875027358284,
+      "families": {
+        "time_based": {
+          "n": 1801,
+          "missed": 109,
+          "recall": 0.9394780677401444,
+          "correct_type": 1243
+        },
+        "union_based": {
+          "n": 1801,
+          "missed": 159,
+          "recall": 0.9117157134925041,
+          "correct_type": 955
+        },
+        "error_based": {
+          "n": 1165,
+          "missed": 16,
+          "recall": 0.9862660944206009,
+          "correct_type": 375
+        },
+        "stacked": {
+          "n": 231,
+          "missed": 26,
+          "recall": 0.8874458874458875,
+          "correct_type": 3
+        },
+        "boolean": {
+          "n": 2935,
+          "missed": 449,
+          "recall": 0.8470187393526405,
+          "correct_type": 475
+        },
+        "comment_bypass": {
+          "n": 964,
+          "missed": 124,
+          "recall": 0.8713692946058091,
+          "correct_type": 50
+        },
+        "other_sqli": {
+          "n": 382,
+          "missed": 118,
+          "recall": 0.6910994764397905,
+          "correct_type": 117
+        }
+      }
+    }
+  }
+}
