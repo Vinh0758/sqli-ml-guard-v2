@@ -1,4 +1,4 @@
-﻿"""Read HTTP fixtures as data. No requests are sent."""
+"""Read HTTP fixtures as data. No requests are sent."""
 from collections import Counter
 import hashlib
 import json
@@ -44,10 +44,7 @@ def benchmark(function, samples):
     return dict(zip(["p50","p95"],np.percentile(times,[50,95]).tolist()))
 
 
-def main():
-    torch.set_num_threads(2)
-    v3 = load_candidate(ROOT/"models")
-    v2 = Cascade(v3.lr,v3.cnn,v3.vocab,*V2)
+def fixtures():
     path = ROOT/"data/raw/http_waf.parquet"
     data = pd.read_parquet(path,columns=["text","label"])
     train = pd.read_csv(ROOT/"data/processed/v2/train.csv",keep_default_na=False)
@@ -74,6 +71,14 @@ def main():
         else:
             seen.add(keys)
             pool.append((values,label))
+    return path, data, pool, stats
+
+
+def main():
+    torch.set_num_threads(2)
+    v3 = load_candidate(ROOT/"models")
+    v2 = Cascade(v3.lr,v3.cnn,v3.vocab,*V2)
+    path, data, pool, stats = fixtures()
     report = dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),raw=len(data),
                   excluded=dict(stats), eligible=len(pool),labels={},latency_ms={})
     for label in ("benign","malicious"):

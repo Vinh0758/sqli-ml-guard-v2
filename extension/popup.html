@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><title>SQLi Guard</title>
+<style>
+body{margin:0;width:330px;font:14px/1.55 system-ui;color:#163348;background:#f4f7fa}
+header{background:#112f43;color:white;padding:14px 18px;font-size:18px;font-weight:650}
+main{padding:16px}p{margin:0 0 12px}input,button{padding:9px;border:1px solid #b7ced5;border-radius:7px;background:white}
+button{cursor:pointer;color:#124c54}button[type=submit],#open{background:#006a61;color:white}
+strong{display:block;font-size:17px}ul{list-style:none;padding:0}li{padding:6px 0;border-bottom:1px solid #dae5ed}
+</style>
+<header>SQLi Guard · 24 giờ</header>
+<main><p id="status" role="status">Đang kết nối…</p>
+<form hidden><label>Mã ghép nối từ Dashboard<br><input required minlength="16" maxlength="16" autocomplete="off"></label>
+<button type="submit">Kết nối</button></form>
+<strong></strong><ul></ul>
+<button id="open">Mở Dashboard</button> <button id="sync">Làm mới</button></main>
+<script src="popup.js"></script></html>

@@ -271,3 +271,16 @@ Bước 77 chọn khoảng chuyển tầng, ghi models/v3/routing.json. Dùng
 `sqliguard.routing.load_candidate(Path("models"))` để nạp thử nghiệm
 với các trọng số V2 đã kiểm tra. Không thay thế cấu hình của dịch vụ.
 Bước 78 và 79 chỉ phân tích ngoại tuyến, không phát lại lưu lượng.
+
+## Tiện ích Chrome dành cho quản trị viên
+
+[Tải SQLi Guard 0.1.0 dạng ZIP](https://github.com/Vinh0758/sqli-ml-guard-v2/raw/refs/heads/main/dist/sqliguard-extension-v0.1.0.zip) · [So sánh bốn cấu hình mô hình](reports/deployment_comparison.md)
+
+1. Chạy Dashboard bằng `python web/dashboard.py` trên máy có Chrome và cấu hình PostgreSQL của dự án. Mở [Dashboard](http://127.0.0.1:8768/) với tài khoản `admin`. Mật khẩu lấy từ `GUARD_ADMIN_PASSWORD` hoặc tệp cục bộ `data/interim/dashboard.key` khi chưa đặt biến này.
+2. Giải nén ZIP vào thư mục cố định. Vào `chrome://extensions`, bật chế độ nhà phát triển, chọn **Tải tiện ích đã giải nén** và chọn thư mục chứa manifest.json. Đây là bản cài thủ công qua GitHub.
+3. Trên Dashboard, chọn **Tạo mã ghép nối**. Nhập mã trong cửa sổ tiện ích trong vòng 5 phút. Chọn **Cập nhật danh sách** trên Dashboard để đối chiếu số thiết bị.
+4. Chọn **Thu hồi** trước khi gỡ tiện ích hoặc khi mất quyền kiểm soát thiết bị. Token trong bộ nhớ cục bộ của Chrome có hiệu lực tới khi thu hồi. Máy chủ lưu giá trị băm trong data/interim/devices.db.
+
+Tiện ích chỉ đọc tổng hợp 24 giờ tại 127.0.0.1 cổng 8768 trên cùng máy. Không đọc lịch sử duyệt web hay nội dung trang. Số trên biểu tượng cộng số cảnh báo và số đã chặn. Dấu ! báo lỗi cập nhật. Tiện ích kiểm tra mỗi phút khi Chrome hoạt động, chỉ thông báo khi thấy cảnh báo hoặc lượt chặn mới trong 5 sự kiện gần nhất. Có thể bỏ lỡ thông báo khi nhiều sự kiện đến cùng lúc. Dashboard hiển thị tối đa 30 sự kiện gần nhất cần chú ý.
+
+Kiểm thử bằng `node --test tests/extension.test.js` và `python -m pytest -q`. Tạo lại ZIP bằng `python scripts/82_package_extension.py`.

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SQLi Guard · Giám sát</title>
 <style>
@@ -19,7 +19,10 @@ section b{display:block;font-size:34px;color:#156b63}section:nth-child(2) b{colo
 <div class="panel"><h2>Sự kiện cần chú ý</h2><p>Tối đa 30 sự kiện gần nhất. Chọn một dòng để xem cách xử lý.</p>
 <table><thead><tr><th>Thời gian</th><th>Nguồn</th><th>HTTP</th><th>Vị trí</th><th>Mô hình</th><th>Điểm</th><th>Xử lý</th></tr></thead><tbody></tbody></table>
 <p id="detail"></p></div>
-<small>Thời gian theo máy đang xem. Điểm do từng mô hình cung cấp, chưa hiệu chỉnh chung. Cảnh báo cần được xác minh.</small></main>
+<small>Thời gian theo máy đang xem. Điểm do từng mô hình cung cấp, chưa hiệu chỉnh chung. Cảnh báo cần được xác minh.</small><div class="panel"><h2>Chrome · Thiết bị chỉ đọc</h2>
+<p>Mã dùng một lần trong 5 phút. Tạo mã mới sẽ hủy mã cũ. Chỉ nhập vào tiện ích trên máy này.</p>
+<button id="issue">Tạo mã ghép nối</button> <code id="code"></code>
+<button id="reload">Cập nhật danh sách</button><div id="devices"></div></div></main>
 <script>
 const state=document.querySelector("#state"), body=document.querySelector("tbody");
 const actions={log:"Cảnh báo",block:"Đã chặn",incomplete:"Chưa kiểm tra đủ"};
@@ -44,4 +47,37 @@ async function update(){
  }catch{state.textContent="Chưa thể cập nhật. Kiểm tra kết nối cơ sở dữ liệu và phiên đăng nhập."}
 }
 document.querySelector("#refresh").onclick=update;update();setInterval(update,15000);
+const devices=document.querySelector("#devices"), code=document.querySelector("#code");
+async function manage(path="",method="GET"){
+ const res=await fetch("/api/devices"+path,{method,headers:{"X-Guard-Admin":"1"}});
+ if(!res.ok)throw Error();
+ return res.json();
+}
+async function listDevices(){
+ try{
+ const rows=await manage();
+ devices.textContent=rows.length?"":"Chưa có thiết bị.";
+ for(const row of rows){
+ const line=document.createElement("p"), remove=document.createElement("button");
+ line.textContent="Chrome #"+row.id+" · "+new Date(row.created*1000).toLocaleString("vi-VN")+" ";
+ remove.textContent="Thu hồi";
+ remove.onclick=async()=>{
+ try{await manage("/"+row.id,"DELETE");await listDevices()}
+ catch{remove.textContent="Thử thu hồi lại"}
+ };
+ line.append(remove);devices.append(line);
+ }
+ }catch{devices.textContent="Không tải được danh sách thiết bị."}
+}
+let expiry;
+document.querySelector("#issue").onclick=async function(){
+ this.disabled=true;clearTimeout(expiry);
+ try{
+ code.textContent=(await manage("/code","POST")).code;
+ expiry=setTimeout(()=>code.textContent="",300000);
+ }catch{code.textContent="Không tạo được mã."}
+ finally{this.disabled=false}
+};
+document.querySelector("#reload").onclick=listDevices;
+listDevices();
 </script></html>
