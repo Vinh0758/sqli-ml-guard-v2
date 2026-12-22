@@ -1,0 +1,30 @@
+{
+  "original": 65035,
+  "train": 177009,
+  "sample_sha256": "5f593698970772a4a9a353feb682870d20b21284e6a8327e50bcd76677fed1de",
+  "rb_train_candidates": 401647,
+  "added_rb": {
+    "benign": 48487,
+    "stacked": 14927,
+    "time_based": 10772,
+    "other_sqli": 10169,
+    "union_based": 7358,
+    "boolean": 4441,
+    "error_based": 820
+  },
+  "added_viwiki": 15000,
+  "added_key_overlap": 0,
+  "rb_dev_shape_overlap": 0,
+  "new_shapes": 10813,
+  "families": {
+    "benign": 101883,
+    "stacked": 22489,
+    "time_based": 16029,
+    "other_sqli": 15020,
+    "union_based": 13181,
+    "boolean": 6964,
+    "error_based": 1412,
+    "comment_bypass": 31
+  },
+  "train_sha256": "38476000784992bca937e68fec1d9c2eaa7d0cb29396a3e12df42f606033d6d2"
+}

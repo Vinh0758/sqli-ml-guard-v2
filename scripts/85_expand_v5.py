@@ -13,14 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/processed/v5"
 
 
-def main():
-    split = runpy.run_path(str(ROOT / "scripts/72_split_v2.py"))
-    read, key = split["read"], split["group_key"]
-    old = read("processed/v2/train.csv")
-    reserved = split["reserved"]()
-    pool, dev, rb_keys = split["rb_split"](read("interim/v2_rb.csv"), reserved, limit=None)
-    cols = old.columns.tolist()
-    pd.testing.assert_frame_equal(dev[cols].reset_index(drop=True), read("processed/v2/rb_dev.csv"))
+def reserve_evaluation(reserved, dev, read, key):
     reserved.update(dev.key)
     reserved.update(read("processed/v2/wiki_survey.csv").Sentence.map(key))
     fixtures = runpy.run_path(str(ROOT / "scripts/78_http_v3.py"))["fixtures"]
@@ -31,16 +24,13 @@ def main():
             for record in re.split(rb"(?m)^--[\da-fA-F]+-A--\r?\n", archive.read(item)):
                 if b'\nPOST ' in record and b'[id "942' in record:
                     reserved.update(map(key, forms(record)))
-    known = set(old.Sentence.map(key))
-    extra = pool[~pool.key.isin(known | reserved)].copy()
-    extra = extra.groupby("shape").head(12)
-    extra = extra.groupby("Label").head(20000)
-    print("RbSQLi additions", extra.type.value_counts().to_dict(), flush=True)
+
+
+def fresh_titles(blocked, key, count):
     wiki = ROOT / "data/raw/viwiki_titles.gz"
     expected = json.loads((ROOT / "reports/v2_sampling.json").read_text())
     if hashlib.sha256(wiki.read_bytes()).hexdigest() != expected["wiki_sha256"]:
         raise ValueError("ViWiki changed")
-    blocked = reserved | known | rb_keys | set(read("interim/v2_titles.csv").Sentence.map(key))
     with gzip.open(wiki, "rt", encoding="utf8") as stream:
         next(stream)
         titles = pd.Series([s.strip().replace("_", " ") for s in stream])
@@ -50,9 +40,27 @@ def main():
         if k and k not in blocked and 3 <= len(title) <= 150:
             fresh.append(title)
             blocked.add(k)
-        if len(fresh) == 6000:
+        if len(fresh) == count:
             break
-    vi = pd.DataFrame(dict(Sentence=fresh, source="viwiki", Label=0, type="benign"))
+    return pd.DataFrame(dict(Sentence=fresh, source="viwiki", Label=0, type="benign"))
+
+
+def main():
+    split = runpy.run_path(str(ROOT / "scripts/72_split_v2.py"))
+    read, key = split["read"], split["group_key"]
+    old = read("processed/v2/train.csv")
+    reserved = split["reserved"]()
+    pool, dev, rb_keys = split["rb_split"](read("interim/v2_rb.csv"), reserved, limit=None)
+    cols = old.columns.tolist()
+    pd.testing.assert_frame_equal(dev[cols].reset_index(drop=True), read("processed/v2/rb_dev.csv"))
+    reserve_evaluation(reserved, dev, read, key)
+    known = set(old.Sentence.map(key))
+    extra = pool[~pool.key.isin(known | reserved)].copy()
+    extra = extra.groupby("shape").head(12)
+    extra = extra.groupby("Label").head(20000)
+    print("RbSQLi additions", extra.type.value_counts().to_dict(), flush=True)
+    blocked = reserved | known | rb_keys | set(read("interim/v2_titles.csv").Sentence.map(key))
+    vi = fresh_titles(blocked, key, 6000)
     train = pd.concat([old, extra[cols], vi], ignore_index=True)
     new = train.iloc[len(old):].Sentence.map(key)
     if new.duplicated().any() or set(new) & (known | reserved):

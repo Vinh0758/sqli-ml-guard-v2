@@ -14,18 +14,21 @@ from sqliguard.charcnn import ATTACKS, encode, load_checkpoint, loss, predict
 OUT = ROOT / "models/v5"
 
 
-def train(frame, parent, budget, seed, name):
+def train(frame, parent, budget, seed, name, *, output=OUT, full_pass=False, epochs=2, lr=.0005):
     torch.manual_seed(seed)
     net, vocab = load_checkpoint(parent)
     net.train()
     x = [encode(s, vocab) for s in frame.Sentence]
     y = torch.tensor(frame.Label.to_numpy())
     kinds = torch.tensor([ATTACKS.index(t) if t in ATTACKS else -1 for t in frame.type])
-    weights = base["sampling_weights"](frame)
-    opt = torch.optim.AdamW(net.parameters(), lr=.0005)
+    weights = None if full_pass else base["sampling_weights"](frame)
+    if full_pass and budget != len(frame):
+        raise ValueError("A full pass requires all rows")
+    opt = torch.optim.AdamW(net.parameters(), lr=lr)
     history = []
-    for epoch in range(2):
-        idx = torch.multinomial(weights, budget, replacement=True).tolist()
+    for epoch in range(epochs):
+        idx = (torch.randperm(budget) if full_pass else
+               torch.multinomial(weights, budget, replacement=True)).tolist()
         batches = []
         for i in range(0, budget, 1024):
             chunk = sorted(idx[i:i+1024], key=lambda j: len(x[j]))
@@ -41,7 +44,7 @@ def train(frame, parent, budget, seed, name):
             total += cost.item() * len(ids)
         history.append(total / budget)
         print(name, seed, epoch+1, history[-1], flush=True)
-    path = OUT / f"{name}_{seed}.pt"
+    path = output / f"{name}_{seed}.pt"
     torch.save(dict(weights=net.state_dict(), vocab=vocab, attacks=ATTACKS), path)
     restored, saved = load_checkpoint(path)
     assert saved == vocab

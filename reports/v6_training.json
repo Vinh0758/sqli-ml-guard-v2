@@ -1,0 +1,32 @@
+{
+  "epochs": 1,
+  "lr": 0.0002,
+  "replacement": false,
+  "train_sha256": "38476000784992bca937e68fec1d9c2eaa7d0cb29396a3e12df42f606033d6d2",
+  "runs": {
+    "expanded_42": {
+      "loss": [
+        0.00673348198981315
+      ],
+      "sha256": "070278a3552b3594dc05e2ab06af1e3543fd957b4a3afaba594b8aa6aa1130cf",
+      "rows": 177009,
+      "parent_sha256": "b527a77fff8e6cc3715ba1ccdfda323afe204889253b6df3bf5c8aac87f098c8"
+    },
+    "expanded_43": {
+      "loss": [
+        0.007122861593833312
+      ],
+      "sha256": "1091dc0ac6dfa778048ef4620ba9a776c92fa1fe688c8fe8061165d2ecf3f9f4",
+      "rows": 177009,
+      "parent_sha256": "0ee151bc9f49bb83cfd33b6038c1533a4785553f3fc726d7ba4d0ff68c00d7f1"
+    },
+    "expanded_44": {
+      "loss": [
+        0.0070851509666849865
+      ],
+      "sha256": "2d38d203a5d998b8e7b459e31e8cb17074b2924e829f1829b86cdc8f84fb3aa3",
+      "rows": 177009,
+      "parent_sha256": "200794af923cc365a4c6bbaa348e4895951efe490ea83eae8713b192c46025c2"
+    }
+  }
+}

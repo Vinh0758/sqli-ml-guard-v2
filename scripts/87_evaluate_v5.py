@@ -16,9 +16,9 @@ from sqliguard.charcnn import encode, load_checkpoint, predict
 RUNS = [f"{arm}_{seed}" for seed in (42, 43, 44) for arm in ("expanded", "control")]
 
 
-def checkpoint(name, wait):
+def checkpoint(name, wait, version="v5"):
     deadline = time.monotonic() + wait
-    log = ROOT / "reports/v5_training.json"
+    log = ROOT / f"reports/{version}_training.json"
     while True:
         try:
             meta = json.loads(log.read_text())["runs"][name]
@@ -27,7 +27,7 @@ def checkpoint(name, wait):
             if time.monotonic() >= deadline:
                 raise ValueError(f"Missing training run {name}") from None
             time.sleep(5)
-    path = ROOT / f"models/v5/{name}.pt"
+    path = ROOT / f"models/{version}/{name}.pt"
     if hashlib.sha256(path.read_bytes()).hexdigest() != meta["sha256"]:
         raise ValueError("Checkpoint mismatch")
     return load_checkpoint(path)
