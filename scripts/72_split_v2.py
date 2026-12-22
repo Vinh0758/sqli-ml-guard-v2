@@ -1,4 +1,4 @@
-﻿"""Construct disjoint, local-only inputs for the V2 experiment."""
+"""Construct disjoint, local-only inputs for the V2 experiment."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,7 +47,7 @@ def reserved():
     return keys
 
 
-def rb_split(d, known):
+def rb_split(d, known, limit=6000):
     d = d.rename(columns={"SQL_Query":"Sentence"}).copy()
     d["Label"] = d.Vulnerability_Status.map({"No": 0, "Yes": 1})
     d["type"] = d.Injection_Type.map(TYPES)
@@ -62,7 +62,9 @@ def rb_split(d, known):
     blocked = {shape(k) for k in known}
     pool = pool[~pool["shape"].isin(blocked)]
     train_mask = pool["shape"].map(bucket) < 40
-    train = pool[train_mask].groupby("Label").head(6000)
+    train = pool[train_mask]
+    if limit is not None:
+        train = train.groupby("Label").head(limit)
     dev = pool[~train_mask]
     if set(train["shape"]) & set(dev["shape"]) or min(train.Label.nunique(),dev.Label.nunique()) != 2:
         raise ValueError("Invalid split")

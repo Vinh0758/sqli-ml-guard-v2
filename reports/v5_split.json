@@ -1,0 +1,17 @@
+{
+  "original": 19035,
+  "train": 65035,
+  "new_viwiki": 6000,
+  "new_rb": {
+    "benign": 20000,
+    "stacked": 5899,
+    "union_based": 4105,
+    "time_based": 4026,
+    "other_sqli": 3781,
+    "boolean": 1790,
+    "error_based": 399
+  },
+  "added_overlap": 0,
+  "new_rb_shapes": 10811,
+  "train_sha256": "08d2319802f571cdbbd4b1cee88d64d3707d340245e00dfa9d918f2c43d48841"
+}

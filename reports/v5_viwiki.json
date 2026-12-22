@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "sample": 10000,
+  "threshold": 0.5,
+  "alerts": {
+    "v4": 7,
+    "expanded_42": 5,
+    "control_42": 6,
+    "expanded_43": 4,
+    "control_43": 7,
+    "expanded_44": 4,
+    "control_44": 8
+  },
+  "with_unknown_char": 48
+}

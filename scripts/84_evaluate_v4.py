@@ -37,8 +37,6 @@ def evaluate(y, families, scores, kinds):
 
 def main():
     torch.set_num_threads(2)
-    base = runpy.run_path(str(ROOT / "scripts/74_compare_v2.py"))
-    shape = runpy.run_path(str(ROOT / "scripts/72_split_v2.py"))["shape"]
     training = json.loads((ROOT / "reports/v4_training.json").read_text())
     models = {}
     for version, key in [("v2", "parent_sha256"), ("v4", "model_sha256")]:
@@ -50,10 +48,28 @@ def main():
             original = vocab
         elif original != vocab:
             raise ValueError("Vocabulary changed")
-    train = base["read"](base["CACHE"] / "train.csv")
+    report = {}
+    for name, texts, y, families in evaluation_sets(ROOT / "data/processed/v2/train.csv"):
+        order = np.argsort(list(map(len, texts)), kind="stable")
+        scores = {v: np.zeros(len(y)) for v in models}
+        kinds = {v: np.zeros(len(y), dtype=int) for v in models}
+        for start in range(0, len(order), 1024):
+            idx = order[start:start+1024]
+            inputs = [encode(texts[i], vocab) for i in idx]
+            for version, model in models.items():
+                p, k = predict(model, inputs)
+                scores[version][idx], kinds[version][idx] = p.numpy(), k.numpy()
+        report[name] = {v: evaluate(y, families, scores[v], kinds[v]) for v in models}
+        print(name, [(v, r["fp"], r["fn"]) for v, r in report[name].items()], flush=True)
+    (ROOT / "reports/v4_evaluation.json").write_text(json.dumps(report, indent=2)+"\n", "utf8")
+
+
+def evaluation_sets(train_path):
+    base = runpy.run_path(str(ROOT / "scripts/74_compare_v2.py"))
+    shape = runpy.run_path(str(ROOT / "scripts/72_split_v2.py"))["shape"]
+    train = base["read"](train_path)
     known = set(train.Sentence.map(group_key))
     train_shapes = {shape(k) for k in train.loc[train.source.eq("rbsqli"), "Sentence"].map(group_key)}
-    report = {}
     for name, frame in base["sources"]():
         if name not in ("kaggle", "rb", "mendeley"):
             continue
@@ -74,18 +90,7 @@ def main():
         y = data.Label.to_numpy()
         texts = data.Sentence.tolist()
         families = data.type.to_numpy() if name == "rb" else np.array([attack_type(s, int(label)) for s, label in zip(texts, y)])
-        order = np.argsort(list(map(len, texts)), kind="stable")
-        scores = {v: np.zeros(len(y)) for v in models}
-        kinds = {v: np.zeros(len(y), dtype=int) for v in models}
-        for start in range(0, len(order), 1024):
-            idx = order[start:start+1024]
-            inputs = [encode(texts[i], vocab) for i in idx]
-            for version, model in models.items():
-                p, k = predict(model, inputs)
-                scores[version][idx], kinds[version][idx] = p.numpy(), k.numpy()
-        report[name] = {v: evaluate(y, families, scores[v], kinds[v]) for v in models}
-        print(name, [(v, r["fp"], r["fn"]) for v, r in report[name].items()], flush=True)
-    (ROOT / "reports/v4_evaluation.json").write_text(json.dumps(report, indent=2)+"\n", "utf8")
+        yield name, texts, y, families
 
 
 if __name__ == "__main__":
