@@ -136,3 +136,32 @@ Hiệu điểm phụ thuộc cách che, có thể chịu ảnh hưởng của t�
 Báo cáo `reports/kaggle_xai.json` đo thời gian quyết định kèm giải thích,
 từng mẫu trên CPU, chưa gồm HTTP. Kiểm tra tính nhất quán không chứng minh
 nhãn đúng hay quan hệ nhân quả. Chỉ dùng cho phân tích nội bộ.
+
+## Bước 70 — Middleware dùng chung và cửa hàng demo
+
+Chạy `python app/demo.py` sau bước 30 và 40. Mở http://127.0.0.1:8767
+để tìm sản phẩm qua GET /products và thử gửi góp ý qua POST /feedback.
+Cửa hàng dùng dữ liệu giả trong bộ nhớ. Không lưu góp ý. Khi chạy từ
+terminal, dùng Ctrl+C để dừng. Chỉnh GUARD_MODE rồi khởi động lại để đổi chế độ.
+
+Ứng dụng FastAPI khác có thể thêm lớp bảo vệ khi đã đặt src trên PYTHONPATH.
+Biến model là bộ phân loại đã nạp một lần như ví dụ trong app/demo.py.
+Mỗi ứng dụng tự quản lý cấu hình và trọng số.
+
+```python
+from sqliguard.middleware import SQLiGuardMiddleware
+
+app.add_middleware(SQLiGuardMiddleware, model=model, mode="monitor")
+```
+
+- off bỏ qua kiểm tra. monitor ghi cảnh báo từ TH_MONITOR và chuyển yêu cầu tiếp.
+- block trả 403 từ TH_BLOCK, ghi cảnh báo ở khoảng giữa hai ngưỡng.
+- Kiểm tra các giá trị query lặp và chuỗi trong JSON lồng nhau. Dùng điểm cao nhất.
+  Chưa kiểm tra khóa JSON, header, cookie, form, file hoặc đường dẫn.
+- Giới hạn thử nghiệm là 64 KiB riêng cho query và JSON, 128 giá trị chuỗi
+  không rỗng, 1.000 ký tự mỗi giá trị. Khi vượt giới hạn, JSON lỗi hoặc
+  bộ phân loại lỗi, monitor ghi incomplete và cho qua. block trả 413/414,
+  400 hoặc 503 tương ứng. API vẫn cần kiểm tra đầu vào và dùng SQL tham số hóa.
+- Sự kiện nằm trong request.state.sqliguard và nhật ký cảnh báo của ứng dụng.
+  Middleware không ghi nội dung gốc. Chưa nối PostgreSQL hay Chrome.
+  Khoảng chuyển tầng 0,2–0,8 chỉ dùng thử. Điểm LR và CNN chưa hiệu chỉnh chung.

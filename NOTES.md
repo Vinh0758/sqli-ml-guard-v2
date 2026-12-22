@@ -17,3 +17,4 @@
 | 2026-12-19 | Thử nghiệm Char-CNN đa nhiệm đầu tiên, cấu hình trong README | Cùng tập Kaggle với bước 30. Char-CNN báo nhầm 3, bỏ sót 1. SVM bỏ sót 1 mẫu khác. Chưa đủ căn cứ chọn cascade. Không dùng frozen hoặc Gold. |
 | 2026-12-19 | So sánh ba khoảng chuyển tầng LR sang CNN trên validation | Khoảng 0,2–0,8 chuyển 59 mẫu, có cùng số lỗi với SVM. Chưa thấy lợi thế tốc độ so với CNN chạy riêng. Giữ nguyên cấu hình API và frozen. |
 | 2026-12-19 | XAI cho quyết định nhị phân Cascade 0,2–0,8 | Đối chiếu 759 mẫu validation. Câu hỏi minh họa SELECT là gì? bị cảnh báo. Chưa chỉnh mô hình hoặc ngưỡng theo ví dụ này. |
+| 2026-12-22 | Chốt hướng B và A. SQLi Guard tích hợp được vào nhiều ứng dụng, có cửa hàng demo riêng. Tiện ích Chrome dành cho quản trị viên. | Middleware chạy trên máy chủ, người dùng thông thường không cần cài tiện ích. Demo chạy monitor. Chưa bật chặn thực tế. |
