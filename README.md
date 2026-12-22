@@ -252,3 +252,22 @@ Wikipedia tiếng Việt giả định là truy vấn tìm kiếm hợp lệ. So
 - [Thống kê phân tách](reports/v2_split.json) và [lịch sử huấn luyện](reports/v2_training.json)
 
 Không dùng nguồn khảo sát làm frozen. Không tự đổi trọng số của dịch vụ đang chạy.
+
+## Thí nghiệm V3 — ngưỡng chuyển tầng
+
+Xem [báo cáo V3](reports/v3_method.md). Chạy sau các bước V2. Cài thêm pyarrow
+từ requirements.txt. Tải [tệp Parquet HTTP](https://huggingface.co/datasets/notesbymuneeb/ai-waf-dataset/resolve/main/data/train-00000-of-00001.parquet)
+vào data/raw/http_waf.parquet. Bước 79 dùng ZIP Zenodo của bước 13.
+
+```powershell
+python scripts/76_cache_v3.py
+python scripts/77_select_v3.py
+python scripts/78_http_v3.py
+python scripts/79_forms_v3.py
+```
+
+Bước 76 kiểm tra trọng số và số cảnh báo V2, tạo bộ nhớ đệm cục bộ.
+Bước 77 chọn khoảng chuyển tầng, ghi models/v3/routing.json. Dùng
+`sqliguard.routing.load_candidate(Path("models"))` để nạp thử nghiệm
+với các trọng số V2 đã kiểm tra. Không thay thế cấu hình của dịch vụ.
+Bước 78 và 79 chỉ phân tích ngoại tuyến, không phát lại lưu lượng.

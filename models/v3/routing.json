@@ -1,0 +1,11 @@
+{
+  "version": "v3",
+  "weights": "v2",
+  "low": 0.01,
+  "high": 0.9,
+  "sha256": {
+    "lr.joblib": "34003b7b8720e4d3182b5e0d44c0606a503bbaf5a4c9d8b91a8fad203a0bbea3",
+    "svm.joblib": "05046528b5555ac6627f9fbafdcb20b4993c280bdd44dec4672f4cb179bd4a84",
+    "charcnn.pt": "3d053449bac11e70794a510717fb49a4f2a88996e1c200b6420e8defa0ee6d4b"
+  }
+}

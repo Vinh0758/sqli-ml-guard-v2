@@ -1,0 +1,38 @@
+{
+  "sha256": "78a2aca0816824b42cfc1083d863427d10577087ac0283186c366cadbf1e6fcf",
+  "raw": 11949,
+  "excluded": {
+    "no_usable_fields": 7006,
+    "prior_overlap": 806,
+    "duplicate": 1016,
+    "invalid_or_limit": 36
+  },
+  "eligible": 3085,
+  "labels": {
+    "benign": {
+      "requests": 2049,
+      "v2": 1,
+      "v3": 70
+    },
+    "malicious": {
+      "requests": 1036,
+      "v2": 156,
+      "v3": 327
+    }
+  },
+  "latency_ms": {
+    "v2": {
+      "p50": 1.2947,
+      "p95": 2.6335900000000008
+    },
+    "v3": {
+      "p50": 2.67735,
+      "p95": 4.98064
+    },
+    "cnn": {
+      "p50": 1.0687,
+      "p95": 2.2873900000000003
+    }
+  },
+  "timed_requests": 300
+}

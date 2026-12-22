@@ -21,3 +21,4 @@
 | 2026-12-22 | Chốt C. Hỗ trợ middleware và reverse proxy cố định trên loopback, dùng chung PostgreSQL và Dashboard chỉ đọc | Đã thử GET và JSON qua hai đường ở chế độ monitor. Chưa kiểm thử ứng dụng ngoài FastAPI. Tiện ích Chrome sẽ có quyền riêng. |
 | 2026-12-22 | Đánh giá mở rộng V1 trên 96.527 mẫu sau lọc | 759 validation nội bộ, 36.822 đối chiếu nhãn Mendeley, 464 Zenodo và 58.482 Lazada khảo sát. Không đổi trọng số, ngưỡng hoặc tập frozen. |
 | 2026-12-22 | Huấn luyện V2 riêng với RbSQLi và tiêu đề Wikipedia tiếng Việt | Bổ sung train và tách khuôn đánh giá theo lựa chọn của sinh viên. Đã khai báo nhãn yếu và phần AI hỗ trợ trong reports/v2_method.md. Chưa rà tay đủ, chưa triển khai V2, giữ nguyên frozen. |
+| 2026-12-22 | V3 thử 40 khoảng chuyển tầng trên phần phát triển của ba nguồn, chọn 0,01–0,90 | Giảm bỏ sót Mendeley nhưng tăng cảnh báo trên HTTP bình thường và tăng độ trễ. Chỉ dùng nghiên cứu. Không đổi dịch vụ hoặc chạy frozen. |
