@@ -1,0 +1,29 @@
+{
+  "raw_labels": {
+    "normal": 20773,
+    "SQLi": 14941
+  },
+  "mixed_rows": 0,
+  "seen_rows": 10958,
+  "new_groups": {
+    "normal": 8148,
+    "SQLi": 1913
+  },
+  "outside_prior_templates": {
+    "normal": 7417,
+    "SQLi": 1578
+  },
+  "distinct_templates": 5298,
+  "heuristic_families": {
+    "other_sqli": 193,
+    "comment_bypass": 58,
+    "boolean": 298,
+    "union_based": 249,
+    "stacked": 2,
+    "time_based": 654,
+    "error_based": 124
+  },
+  "raw": 53910,
+  "sha256": "9a2503232bb4b075fb90ad65a45e6b697becdbaf43470bd24dbcaf8263acd00b",
+  "status": "unverified_provenance_and_license"
+}

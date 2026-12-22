@@ -1,0 +1,41 @@
+{
+  "sources": {
+    "micro": {
+      "raw": 120000,
+      "previous_source": 28794,
+      "empty_or_prior": 39281,
+      "other_label": 37023,
+      "unusable": 10587,
+      "parse_error": 1,
+      "duplicate": 4245,
+      "kept_benign": 3,
+      "kept_sqli": 66
+    },
+    "bench": {
+      "raw": 77,
+      "empty_or_prior": 5,
+      "unusable": 4,
+      "other_label": 46,
+      "duplicate": 1,
+      "kept_sqli": 7,
+      "kept_benign": 14
+    },
+    "waf_v2": {
+      "raw": 240558,
+      "other_label": 48263,
+      "unusable": 185875,
+      "empty_or_prior": 4535,
+      "missing_url": 1,
+      "duplicate": 1398,
+      "kept_benign": 486
+    }
+  },
+  "retained": 576,
+  "prior_keys": 691473,
+  "sha256": {
+    "micro_test0.parquet": "59d5f6060279d6edefd5cb94eee8f9ea99d5d476916a8afa17f565b1b6b19937",
+    "micro_test1.parquet": "d45b5949db7b4b4af36fa1bf10b74285fe827564415a9216564f0a1491f55cbd",
+    "waf_bench.jsonl": "0065adf48f29f82c50652e788a8f89b418dd66888d32853dd3a79aa57c7b27f0",
+    "waf_v2_test.parquet": "5ca60150e6ee9f5140d2d86e70f183123c10eb55966b915a7817b78a84073a33"
+  }
+}
