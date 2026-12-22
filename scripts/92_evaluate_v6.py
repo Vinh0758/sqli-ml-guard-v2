@@ -15,11 +15,11 @@ from sqliguard.charcnn import encode, predict
 from sqliguard.dataio import group_key
 
 
-def main(wait):
+def main(wait, version='v6'):
     torch.set_num_threads(2)
-    train = ROOT / "data/processed/v6/train.csv"
+    train = ROOT / f"data/processed/{version}/train.csv"
     digest = hashlib.sha256(train.read_bytes()).hexdigest()
-    if digest != json.loads((ROOT / "reports/v6_split.json").read_text())["train_sha256"]:
+    if digest != json.loads((ROOT / f"reports/{version}_split.json").read_text())["train_sha256"]:
         raise ValueError("Split changed")
     _, vocab = v5["checkpoint"]("expanded_42", 0)
     datasets = {}
@@ -35,8 +35,8 @@ def main(wait):
     alerts = {}
     for seed in (42, 43, 44):
         run = f"expanded_{seed}"
-        net, saved = v5["checkpoint"](run, wait, "v6")
-        log = json.loads((ROOT / "reports/v6_training.json").read_text())
+        net, saved = v5["checkpoint"](run, wait, version)
+        log = json.loads((ROOT / f"reports/{version}_training.json").read_text())
         if saved != vocab or log["train_sha256"] != digest:
             raise ValueError("Model inputs changed")
         for name, (inputs, y, families) in datasets.items():
@@ -48,10 +48,12 @@ def main(wait):
     summary = {name: {metric: float(np.mean([row[metric] for row in runs.values()]))
                       for metric in ("fp", "fn", "f1")} for name, runs in results.items()}
     report = dict(threshold=.5, sources=results, summary=summary, wiki_alerts=alerts)
-    (ROOT / "reports/v6_evaluation.json").write_text(json.dumps(report, indent=2)+"\n")
+    (ROOT / f"reports/{version}_evaluation.json").write_text(json.dumps(report, indent=2)+"\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--wait", type=int, default=0)
-    main(parser.parse_args().wait)
+    parser.add_argument("--version", choices=["v6", "v7"], default="v6")
+    args = parser.parse_args()
+    main(args.wait, args.version)

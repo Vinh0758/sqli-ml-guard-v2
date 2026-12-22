@@ -1,0 +1,20 @@
+{
+  "train": 182727,
+  "original": 177009,
+  "train_sha256": "3a7a31844d958bfe3a3f2f904fdba9604b158b5975c5009c2c374eb716c63db4",
+  "dropped": 0,
+  "added": {
+    "sqlia": 2946,
+    "rbsqli": 2772
+  },
+  "families": {
+    "union_based": 1958,
+    "time_based": 1468,
+    "other_sqli": 1016,
+    "benign": 427,
+    "stacked": 404,
+    "boolean": 312,
+    "error_based": 120,
+    "comment_bypass": 13
+  }
+}
