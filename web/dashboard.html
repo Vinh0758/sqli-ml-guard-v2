@@ -1,0 +1,47 @@
+﻿<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLi Guard · Giám sát</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#142c40;font:16px/1.5 'Segoe UI',sans-serif}
+header{background:#112f43;color:white;padding:20px 0}main,header div{width:min(1120px,93%);margin:auto}
+header div,.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header b{font-size:21px}header span{color:#a9e5d9}h1{margin:0;font-size:30px}h2{font-size:19px;margin:0}
+.top{margin:32px 0 20px}button{border:1px solid #b7ced5;background:white;border-radius:9px;padding:10px 18px;font:inherit;cursor:pointer}
+article{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
+section,.panel{border-radius:14px;border:1px solid #dce5ea;background:white;padding:20px}
+section b{display:block;font-size:34px;color:#156b63}section:nth-child(2) b{color:#975405}section:nth-child(3) b{color:#ac3841}
+.panel{margin:24px 0;overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:12px;text-align:left;border-bottom:1px solid #e7ecf1;font-size:14px}th{background:#f3f7f9}p,small{color:#536d80}#state{font-size:14px}
+</style>
+<header><div><b>SQLi Guard</b><span>Quản trị · Chỉ đọc</span></div></header>
+<main><div class="top"><h1>Hoạt động trong 24 giờ qua</h1><button id="refresh">Cập nhật</button></div>
+<article><section>Yêu cầu đã ghi<b>—</b></section><section>Cảnh báo cho qua<b>—</b></section><section>Đã chặn<b>—</b></section><section>Kiểm tra chưa đủ<b>—</b></section></article>
+<p id="state" role="status">Đang kết nối…</p>
+<div class="panel"><h2>Sự kiện cần chú ý</h2><p>Tối đa 30 sự kiện gần nhất. Chọn một dòng để xem cách xử lý.</p>
+<table><thead><tr><th>Thời gian</th><th>Nguồn</th><th>HTTP</th><th>Vị trí</th><th>Mô hình</th><th>Điểm</th><th>Xử lý</th></tr></thead><tbody></tbody></table>
+<p id="detail"></p></div>
+<small>Thời gian theo máy đang xem. Điểm do từng mô hình cung cấp, chưa hiệu chỉnh chung. Cảnh báo cần được xác minh.</small></main>
+<script>
+const state=document.querySelector("#state"), body=document.querySelector("tbody");
+const actions={log:"Cảnh báo",block:"Đã chặn",incomplete:"Chưa kiểm tra đủ"};
+async function update(){
+ try{
+ const res=await fetch("/api/summary",{cache:"no-store"});
+ if(!res.ok)throw Error();
+ const {counts:c,recent}=await res.json();
+ const numbers=[Object.values(c).reduce((a,b)=>a+b,0),c.log||0,c.block||0,c.incomplete||0];
+ document.querySelectorAll("section b").forEach((e,i)=>e.textContent=numbers[i].toLocaleString("vi-VN"));
+ body.replaceChildren();
+ for(const r of recent){
+ const tr=body.insertRow();
+ const btn=document.createElement("button");
+ btn.textContent=new Date(r.ts).toLocaleString("vi-VN");
+ tr.insertCell().append(btn);
+ for(const v of [r.source,r.method,r.location,({1:"LR",2:"CNN"})[r.stage],r.score?.toFixed(3),actions[r.action]])tr.insertCell().textContent=v??"—";
+ tr.onclick=()=>document.querySelector("#detail").textContent=["Sự kiện #"+r.id,r.mode,r.reason,"Thời gian kiểm tra "+r.latency_ms.toFixed(2)+" ms"].filter(Boolean).join(" · ");
+ }
+ if(!recent.length)body.insertRow().insertCell().textContent="Chưa có cảnh báo.";
+ state.textContent="Đã cập nhật lúc "+new Date().toLocaleTimeString("vi-VN")+" · Tự làm mới sau 15 giây";
+ }catch{state.textContent="Chưa thể cập nhật. Kiểm tra kết nối cơ sở dữ liệu và phiên đăng nhập."}
+}
+document.querySelector("#refresh").onclick=update;update();setInterval(update,15000);
+</script></html>

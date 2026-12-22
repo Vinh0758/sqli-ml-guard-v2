@@ -1,32 +1,18 @@
-﻿"""Local shop demonstration. Run python app/demo.py."""
+"""Local shop demonstration. Run python app/demo.py."""
 from pathlib import Path
 import sys
 
-import joblib
-import torch
 import uvicorn
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
-from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from sqliguard.cascade import Cascade
-from sqliguard.charcnn import load_checkpoint
-from sqliguard.config import Settings
-from sqliguard.middleware import SQLiGuardMiddleware
+from sqliguard.runtime import protect
 
 
-def create_app():
-    settings = Settings()
-    model = None
-    if settings.mode != "off":
-        torch.set_num_threads(2)
-        cnn, vocab = load_checkpoint(ROOT / "models/kaggle_charcnn.pt")
-        model = Cascade(joblib.load(ROOT / "models/kaggle_lr.joblib"), cnn, vocab, .2, .8)
+def shop():
     app = FastAPI(title="SQLi Guard Demo")
-    app.add_middleware(SQLiGuardMiddleware, settings=settings, model=model)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
 
     @app.get("/")
     def home():
@@ -42,6 +28,10 @@ def create_app():
         return {"received": bool(body.get("comment"))}
 
     return app
+
+
+def create_app():
+    return protect(shop(), ROOT / "models", "middleware")
 
 
 if __name__ == "__main__":

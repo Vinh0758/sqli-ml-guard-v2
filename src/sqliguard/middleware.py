@@ -30,8 +30,9 @@ def json_values(body):
 
 
 class SQLiGuardMiddleware:
-    def __init__(self, app, *, model=None, mode=None, settings=None):
+    def __init__(self, app, *, model=None, mode=None, settings=None, record=None):
         self.app = app
+        self.record = record
         self.config = settings or Settings()
         self.mode = self.config.mode if mode is None else mode
         if self.mode not in ("off", "monitor", "block"):
@@ -57,6 +58,11 @@ class SQLiGuardMiddleware:
             scope.setdefault("state", {})["sqliguard"] = event
             if action != "pass":
                 logger.warning("guard %s", event)
+            if self.record is not None:
+                try:
+                    await run_in_threadpool(self.record, scope["method"], event.copy())
+                except Exception:
+                    logger.error("Could not persist guard event")
             if status:
                 return await JSONResponse({"detail": "Request rejected"}, status)(
                     scope, replay, send)

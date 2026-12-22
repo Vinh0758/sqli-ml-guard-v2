@@ -13,3 +13,4 @@ onnx
 onnxruntime
 sqlmap
 psutil
+httpx>=0.28,<1

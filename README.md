@@ -165,3 +165,60 @@ app.add_middleware(SQLiGuardMiddleware, model=model, mode="monitor")
 - Sự kiện nằm trong request.state.sqliguard và nhật ký cảnh báo của ứng dụng.
   Middleware không ghi nội dung gốc. Chưa nối PostgreSQL hay Chrome.
   Khoảng chuyển tầng 0,2–0,8 chỉ dùng thử. Điểm LR và CNN chưa hiệu chỉnh chung.
+
+## Bước 80 — Hai cách tích hợp và Dashboard nội bộ
+
+Chạy các lệnh từ thư mục dự án với môi trường Python đã kích hoạt. Cần
+các trọng số cục bộ của bước 30 và 40, tệp .env, PostgreSQL với bảng
+guard_events trong db/init.sql. Cài lại requirements.txt để có httpx.
+Docker Compose hiện chỉ quản lý cơ sở dữ liệu và pgAdmin.
+
+```powershell
+python -m pip install -r requirements.txt
+docker compose up -d postgres
+python web/dashboard.py
+```
+
+Mở http://127.0.0.1:8768 bằng tài khoản admin. Đặt GUARD_ADMIN_PASSWORD
+trong .env trước khi chạy hoặc dùng mật khẩu tự tạo lần đầu trong
+data/interim/dashboard.key. Đọc bằng lệnh sau tại máy cá nhân, không chia sẻ
+mật khẩu hay đưa tệp này vào Git.
+
+```powershell
+Get-Content data/interim/dashboard.key
+```
+
+Mở terminal riêng cho mỗi tiến trình dưới đây. Chọn một đường tích hợp cho
+mỗi ứng dụng để tránh kiểm tra và đếm hai lần.
+
+### A. Middleware FastAPI
+
+Chạy `python app/demo.py` rồi mở http://127.0.0.1:8767. Với FastAPI khác,
+gọi `protect(app, models_dir, "middleware")` từ sqliguard.runtime trước khi
+khởi động. models_dir là pathlib.Path chứa hai trọng số tin cậy. Hàm này
+cấu hình Host cho localhost. Dùng middleware trực tiếp nếu cần tùy chỉnh.
+
+### B. Reverse Proxy thử nghiệm
+
+```powershell
+python -m uvicorn app.demo:shop --factory --port 8770 --host 127.0.0.1 --no-access-log
+# Terminal khác
+python app/proxy.py
+```
+
+Mở http://127.0.0.1:8769. Cổng 8770 chỉ dành cho ứng dụng đích chưa có
+middleware. Có thể thay ứng dụng đích bằng HTTP server khác trên loopback
+và đặt GUARD_UPSTREAM_PORT trong .env. Không dùng cổng Dashboard làm đích.
+Bản thử nghiệm chỉ hỗ trợ HTTP thông thường, giới hạn thân yêu cầu 64 KiB,
+phản hồi 8 MiB, chưa hỗ trợ WebSocket, nội dung yêu cầu nén hoặc streaming.
+Cổng đích vẫn truy cập trực tiếp được trên máy. Chưa dùng cho mạng công cộng.
+
+### Giám sát
+
+Dashboard chỉ đọc, dùng HTTP Basic trên máy cá nhân. GET /api/summary trả
+số đếm 24 giờ và tối đa 30 cảnh báo, lần chặn hoặc lượt kiểm tra chưa đủ.
+Mỗi lượt được ghi một dòng khi guard hoạt động, kể cả khi cho qua. Chỉ lưu
+thông tin quyết định, không lưu chuỗi nhập, IP, đường dẫn hay nội dung JSON.
+Độ trễ chỉ đo phần kiểm tra. Nếu PostgreSQL lỗi, quyết định bảo vệ vẫn có
+hiệu lực, nhật ký cục bộ báo lỗi và thống kê có thể thiếu. Chưa có hàng đợi
+ghi lại hoặc chính sách tự dọn dữ liệu. Không dùng mật khẩu admin cho tiện ích.
