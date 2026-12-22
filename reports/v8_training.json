@@ -1,0 +1,44 @@
+{
+  "train_sha256": "3a7a31844d958bfe3a3f2f904fdba9604b158b5975c5009c2c374eb716c63db4",
+  "rows": 182727,
+  "weights": {
+    "benign": 1.0,
+    "boolean": 1.4349909335029087,
+    "comment_bypass": 2.984476493065696,
+    "error_based": 2.984476493065696,
+    "other_sqli": 0.9666015306936476,
+    "stacked": 0.8089918532807425,
+    "time_based": 0.925366357769602,
+    "union_based": 0.9948254976885653
+  },
+  "runs": {
+    "expanded_42": {
+      "loss": [
+        0.015346866955926885
+      ],
+      "sha256": "1ec4059fefe1f2a7d888cfaf9ae69e1498ae2be45096ea9c47c3d585ca60fbfe",
+      "rows": 182727,
+      "parent_sha256": "6e57a09dee3bbec9a0ad64af838cfa406259e8b7982c57916e1c3d807b3e38f2"
+    },
+    "expanded_43": {
+      "loss": [
+        0.01413573769049614
+      ],
+      "sha256": "b2c20259bb4d9c460e230404def0ed5b3fc3f8258d0f7b91d121139dc6c27e92",
+      "rows": 182727,
+      "parent_sha256": "cc430c2fdce15c5ef45c5618817f37466c61a063b67fe21ec59dc7763c21ac73"
+    },
+    "expanded_44": {
+      "loss": [
+        0.01365470790458751
+      ],
+      "sha256": "54c7c4ce1a51164c2c99c76b8f33250b9fcc9f4d4e0f2b3f0243b1d435c8724d",
+      "rows": 182727,
+      "parent_sha256": "a1d7ad22b4b1974c5234747b8d1d9bda303e9769f27723019aa892d60b8aba0d"
+    }
+  },
+  "draws": 65035,
+  "epochs": 1,
+  "replacement": true,
+  "lr": 0.0001
+}

@@ -1,0 +1,16 @@
+{
+  "train_sha256": "3a7a31844d958bfe3a3f2f904fdba9604b158b5975c5009c2c374eb716c63db4",
+  "rows": 182727,
+  "weights": {
+    "benign": 1.0,
+    "boolean": 1.4349909335029087,
+    "comment_bypass": 2.984476493065696,
+    "error_based": 2.984476493065696,
+    "other_sqli": 0.9666015306936476,
+    "stacked": 0.8089918532807425,
+    "time_based": 0.925366357769602,
+    "union_based": 0.9948254976885653
+  },
+  "sha256": "935e2dd567da9c0e66d549c4c91349e7171cf9396bcfa73595c52df04cdea137",
+  "iterations": 9
+}

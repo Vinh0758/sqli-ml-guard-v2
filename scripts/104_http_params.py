@@ -55,8 +55,7 @@ def metrics(y, p):
                 f1=2*tp/(2*tp+fp+fn) if tp+fn else None)
 
 
-def main(wait):
-    torch.set_num_threads(2)
+def parameter_data():
     file = ROOT / "data/raw/http_params.csv"
     if hashlib.sha256(file.read_bytes()).hexdigest() != SHA:
         raise ValueError("Unexpected HTTP corpus")
@@ -73,6 +72,12 @@ def main(wait):
         subset, stats = filter_data(data, db, added)
     print(stats, flush=True)
     subset = subset.sort_values("payload", key=lambda s: s.str.len(), kind="stable")
+    return subset, stats
+
+
+def main(wait):
+    torch.set_num_threads(2)
+    subset, stats = parameter_data()
     y, novel = subset.y.to_numpy(), subset.novel.to_numpy()
     report = dict(sha256=SHA, filtering=stats, threshold=.5, runs={})
     for seed in (42, 43, 44):

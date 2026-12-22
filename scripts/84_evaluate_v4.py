@@ -64,7 +64,7 @@ def main():
     (ROOT / "reports/v4_evaluation.json").write_text(json.dumps(report, indent=2)+"\n", "utf8")
 
 
-def evaluation_sets(train_path):
+def evaluation_sets(train_path, *, development=False):
     base = runpy.run_path(str(ROOT / "scripts/74_compare_v2.py"))
     shape = runpy.run_path(str(ROOT / "scripts/72_split_v2.py"))["shape"]
     train = base["read"](train_path)
@@ -85,7 +85,9 @@ def evaluation_sets(train_path):
         with np.load(ROOT / f"data/processed/v3/{name}.npz") as cached:
             np.testing.assert_array_equal(groups, cached["groups"])
             np.testing.assert_array_equal(frame.Label, cached["y"])
-        mask = ~dev_mask(groups)
+        mask = dev_mask(groups)
+        if not development:
+            mask = ~mask
         data = frame.loc[mask]
         y = data.Label.to_numpy()
         texts = data.Sentence.tolist()

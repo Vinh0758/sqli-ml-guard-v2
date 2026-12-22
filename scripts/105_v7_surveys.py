@@ -31,8 +31,7 @@ def requests(known):
     return rows
 
 
-def main(wait):
-    torch.set_num_threads(2)
+def survey_data():
     survey = runpy.run_path(str(ROOT / "scripts/95_external_superviz.py"))
     shape = params["prior"]["shape"]
     prior = set()
@@ -46,6 +45,12 @@ def main(wait):
     y = data.label.to_numpy()
     labels = np.array([label for _, label in rows])
     starts = np.cumsum([0]+[len(values) for values, _ in rows[:-1]])
+    return rows, labels, starts, data, y, stats
+
+
+def main(wait):
+    torch.set_num_threads(2)
+    rows, labels, starts, data, y, stats = survey_data()
     report = dict(filtering=stats, threshold=.5, runs={})
     dictionary = None
     for seed in (42, 43, 44):
