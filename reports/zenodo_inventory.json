@@ -1,0 +1,80 @@
+{
+  "train_candidates": 2946,
+  "train_templates": 2204,
+  "train_hints": {
+    "union_based": 1874,
+    "benign": 427,
+    "time_based": 282,
+    "boolean": 230,
+    "error_based": 101,
+    "other_sqli": 19,
+    "comment_bypass": 13
+  },
+  "train_positive": 2519,
+  "raw": 66949,
+  "invalid": 12,
+  "mixed": 4927,
+  "prior_rows": 52738,
+  "new_keys": 13748,
+  "retained": 6546,
+  "templates": 4303,
+  "positive": 5415,
+  "hints": {
+    "union_based": 4101,
+    "benign": 1131,
+    "boolean": 601,
+    "time_based": 455,
+    "error_based": 148,
+    "comment_bypass": 70,
+    "other_sqli": 40
+  },
+  "partitions": [
+    {
+      "archive": "XGuard.rar",
+      "part": "external_test",
+      "label": 0,
+      "n": 107
+    },
+    {
+      "archive": "sqlia_cleaned_dataset_package.rar",
+      "part": "test",
+      "label": 0,
+      "n": 206
+    },
+    {
+      "archive": "sqlia_cleaned_dataset_package.rar",
+      "part": "test",
+      "label": 1,
+      "n": 1118
+    },
+    {
+      "archive": "sqlia_cleaned_dataset_package.rar",
+      "part": "train",
+      "label": 0,
+      "n": 669
+    },
+    {
+      "archive": "sqlia_cleaned_dataset_package.rar",
+      "part": "train",
+      "label": 1,
+      "n": 3421
+    },
+    {
+      "archive": "sqlia_cleaned_dataset_package.rar",
+      "part": "val",
+      "label": 0,
+      "n": 149
+    },
+    {
+      "archive": "sqlia_cleaned_dataset_package.rar",
+      "part": "val",
+      "label": 1,
+      "n": 876
+    }
+  ],
+  "md5": {
+    "sqlia_cleaned_dataset_package.rar": "445b511bfe2b750f9c59b7d7788f52ad",
+    "XGuard.rar": "9f9f477ae75ecd32b62189110350aa0a"
+  },
+  "prior_keys": 2715700
+}
