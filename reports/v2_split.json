@@ -1,0 +1,50 @@
+{
+  "train": 19035,
+  "train_by_type": {
+    "kaggle": {
+      "benign": 2396,
+      "boolean": 257,
+      "comment_bypass": 31,
+      "error_based": 40,
+      "other_sqli": 54,
+      "stacked": 11,
+      "time_based": 36,
+      "union_based": 210
+    },
+    "rbsqli": {
+      "benign": 6000,
+      "boolean": 476,
+      "comment_bypass": 0,
+      "error_based": 153,
+      "other_sqli": 1016,
+      "stacked": 1652,
+      "time_based": 1195,
+      "union_based": 1508
+    },
+    "viwiki": {
+      "benign": 4000,
+      "boolean": 0,
+      "comment_bypass": 0,
+      "error_based": 0,
+      "other_sqli": 0,
+      "stacked": 0,
+      "time_based": 0,
+      "union_based": 0
+    }
+  },
+  "wiki_survey": 192447,
+  "rb_dev": 180549,
+  "rb_dev_types": {
+    "benign": 133175,
+    "stacked": 13165,
+    "union_based": 10871,
+    "time_based": 9503,
+    "other_sqli": 8655,
+    "boolean": 4051,
+    "error_based": 1129
+  },
+  "rb_shapes_train": 7131,
+  "rb_shapes_dev": 29724,
+  "overlap_groups": 0,
+  "overlap_rb_shapes": 0
+}

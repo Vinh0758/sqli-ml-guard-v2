@@ -1,4 +1,4 @@
-﻿"""Grouped uncertainty for aggregate binary metrics, with paired comparisons."""
+"""Grouped uncertainty for aggregate binary metrics, with paired comparisons."""
 import numpy as np
 
 
@@ -44,4 +44,7 @@ def grouped(y, predictions, keys, repeats=2000):
                          accuracy=interval(ratio(tp+tn, tn+fp+fn+tp)))
     if "svm" in f1 and "cascade" in f1:
         out["cascade_minus_svm_f1"] = interval(f1["cascade"]-f1["svm"])
+    pairs = {k: interval(f1["new_"+k]-f1[k]) for k in f1 if "new_"+k in f1}
+    if pairs:
+        out["paired_changes"] = pairs
     return out

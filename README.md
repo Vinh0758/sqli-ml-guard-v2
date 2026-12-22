@@ -239,3 +239,16 @@ thống kê số cảnh báo. Phần rà tay Zenodo phụ thuộc tiến độ t
 Bootstrap ghép cặp theo nhóm, 2.000 lần với seed 42, gộp nhóm có cùng
 ma trận đếm để giảm chi phí. Khoảng tin cậy có thể lệch nhẹ so với bước 50
 do cách lấy mẫu ngẫu nhiên. Không quy đổi mẫu số bằng 0 thành chỉ số 0.
+
+## Thí nghiệm V2 — tách biệt với dịch vụ V1
+
+Xem [nguồn dữ liệu, phạm vi và quy trình tái lập](reports/v2_method.md).
+V2 sử dụng 19.035 mẫu train gồm 3.035 Kaggle, 12.000 RbSQLi V3 và 4.000 tiêu đề
+Wikipedia tiếng Việt giả định là truy vấn tìm kiếm hợp lệ. So sánh trên cùng
+469.523 mẫu cho mỗi phiên bản, không cộng số lượt dự đoán thành số mẫu.
+
+- [Số liệu V1](reports/comparison_v1.json) và [số liệu V2](reports/comparison_v2.json)
+- [Phụ lục kết quả V1 và V2](reports/So_sanh_SQLi_Guard_V1_V2.docx)
+- [Thống kê phân tách](reports/v2_split.json) và [lịch sử huấn luyện](reports/v2_training.json)
+
+Không dùng nguồn khảo sát làm frozen. Không tự đổi trọng số của dịch vụ đang chạy.
