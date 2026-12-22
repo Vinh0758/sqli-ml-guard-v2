@@ -19,3 +19,4 @@
 | 2026-12-19 | XAI cho quyết định nhị phân Cascade 0,2–0,8 | Đối chiếu 759 mẫu validation. Câu hỏi minh họa SELECT là gì? bị cảnh báo. Chưa chỉnh mô hình hoặc ngưỡng theo ví dụ này. |
 | 2026-12-22 | Chốt hướng B và A. SQLi Guard tích hợp được vào nhiều ứng dụng, có cửa hàng demo riêng. Tiện ích Chrome dành cho quản trị viên. | Middleware chạy trên máy chủ, người dùng thông thường không cần cài tiện ích. Demo chạy monitor. Chưa bật chặn thực tế. |
 | 2026-12-22 | Chốt C. Hỗ trợ middleware và reverse proxy cố định trên loopback, dùng chung PostgreSQL và Dashboard chỉ đọc | Đã thử GET và JSON qua hai đường ở chế độ monitor. Chưa kiểm thử ứng dụng ngoài FastAPI. Tiện ích Chrome sẽ có quyền riêng. |
+| 2026-12-22 | Đánh giá mở rộng V1 trên 96.527 mẫu sau lọc | 759 validation nội bộ, 36.822 đối chiếu nhãn Mendeley, 464 Zenodo và 58.482 Lazada khảo sát. Không đổi trọng số, ngưỡng hoặc tập frozen. |

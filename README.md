@@ -222,3 +222,20 @@ thông tin quyết định, không lưu chuỗi nhập, IP, đường dẫn hay 
 Độ trễ chỉ đo phần kiểm tra. Nếu PostgreSQL lỗi, quyết định bảo vệ vẫn có
 hiệu lực, nhật ký cục bộ báo lỗi và thống kê có thể thiếu. Chưa có hàng đợi
 ghi lại hoặc chính sách tự dọn dữ liệu. Không dùng mật khẩu admin cho tiện ích.
+
+## Bước 65 — Đánh giá mở rộng V1
+
+Xem [phụ lục Word](reports/Phu_luc_danh_gia_mo_rong_V1.docx) và
+[kết quả theo nguồn](reports/expanded_v1.json). Không dùng các nguồn đã khảo sát
+để thay thế frozen. Không huấn luyện lại hoặc chọn lại ngưỡng ở bước này.
+
+Sau các bước 10–14, 20, 30 và 40, đặt năm tệp JSON từ
+[trucmtnguyen, Lazada 2024](https://huggingface.co/datasets/trucmtnguyen/multimodal-product-reviews-lazada/tree/main)
+trong data/raw với tiền tố lazada_ lần lượt cho babies_toys, electronic,
+fashion, health_beauty, home_lifestyle. Chỉ khảo sát nội bộ theo CC BY-NC-ND 4.0,
+không đưa dữ liệu nguồn lên Git. Chạy `python scripts/65_evaluate_sources.py`.
+Mendeley chỉ đối chiếu nhãn gốc, giữ ngoài huấn luyện. Zenodo và Lazada chỉ
+thống kê số cảnh báo. Phần rà tay Zenodo phụ thuộc tiến độ tại máy.
+Bootstrap ghép cặp theo nhóm, 2.000 lần với seed 42, gộp nhóm có cùng
+ma trận đếm để giảm chi phí. Khoảng tin cậy có thể lệch nhẹ so với bước 50
+do cách lấy mẫu ngẫu nhiên. Không quy đổi mẫu số bằng 0 thành chỉ số 0.
