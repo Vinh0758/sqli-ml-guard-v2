@@ -24,3 +24,4 @@
 | 2026-12-22 | V3 thử 40 khoảng chuyển tầng trên phần phát triển của ba nguồn, chọn 0,01–0,90 | Giảm bỏ sót Mendeley nhưng tăng cảnh báo trên HTTP bình thường và tăng độ trễ. Chỉ dùng nghiên cứu. Không đổi dịch vụ hoặc chạy frozen. |
 | 2026-12-23 | V10 nghiên cứu hai ngưỡng HTTP sau khi thấy V9 bỏ sót trên tập cũ | Chọn bằng MicroData train và WAF Data v2 eval. Đánh giá cũ là khảo sát. Đã khóa phần âm F4 và chỉ mục HTTP bổ sung, chưa chấm frozen hoặc bộ biến đổi mới. Không đổi dịch vụ. Xem reports/v10_method.md. |
 | 2026-12-23 | V11 thử 10 mô hình kết hợp và khảo sát ModSec-WP. V12 thử bổ sung cảnh báo sau đánh giá V11. | Giữ V10 nghiên cứu HTTP. V12 không đạt giới hạn báo nhầm khi tăng phát hiện. Không đổi dịch vụ hoặc chấm frozen. Xem reports/v11_method.md. |
+| 2026-12-23 | V13 thử hiệu chỉnh đơn điệu sau V12, khảo sát UIT-ViQuAD và Banking77. | Giữ ở mức nghiên cứu. Không chấm frozen, không đổi dịch vụ. Xem reports/v13_method.md. |

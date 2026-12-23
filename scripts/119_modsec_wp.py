@@ -59,8 +59,7 @@ def collect(records):
     return counts, groups
 
 
-def main():
-    torch.set_num_threads(2)
+def screened():
     counts, groups = collect(rows(ROOT / "data/raw/modsec_wp.xlsx"))
     print(counts, len(groups), flush=True)
     if (counts["rows"], counts["sqli"], counts["normal"]) != (108883, 69631, 12597):
@@ -83,8 +82,14 @@ def main():
             counts[label+"_kept"] += 1
             keep.append((fields, int(label == "sqli")))
     print(counts, flush=True)
+    return counts, len(groups), keep
+
+
+def main():
+    torch.set_num_threads(2)
+    counts, size, keep = screened()
     report = dict(source="https://zenodo.org/records/21872151", license="CC BY 4.0",
-                  counts=counts, groups=len(groups))
+                  counts=counts, groups=size)
     if keep:
         evaluation = runpy.run_path(str(ROOT / "scripts/118_evaluate_v11.py"))
         bundle = v8["models"]()

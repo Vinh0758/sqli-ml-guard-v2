@@ -1,0 +1,461 @@
+{
+  "hashes": [
+    "935e2dd567da9c0e66d549c4c91349e7171cf9396bcfa73595c52df04cdea137",
+    "1ec4059fefe1f2a7d888cfaf9ae69e1498ae2be45096ea9c47c3d585ca60fbfe",
+    "b2c20259bb4d9c460e230404def0ed5b3fc3f8258d0f7b91d121139dc6c27e92",
+    "54c7c4ce1a51164c2c99c76b8f33250b9fcc9f4d4e0f2b3f0243b1d435c8724d"
+  ],
+  "fit": 54109,
+  "selected": {
+    "equal": false,
+    "leaves": 3,
+    "alpha": 0.025,
+    "cutoff": -4.131021399961798,
+    "tp": 87,
+    "fp": 13,
+    "macro_balanced_accuracy": 0.8995802111668975
+  },
+  "trials": [
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0,
+      "cutoff": -4.084220864696967,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8977932939739395
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0.01,
+      "cutoff": -4.096623322753124,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986643747218114
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0.025,
+      "cutoff": -4.131021399961798,
+      "tp": 87,
+      "fp": 13,
+      "macro_balanced_accuracy": 0.8995802111668975
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 3,
+      "alpha": 1.6,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 0.01,
+      "cutoff": -4.096511772196366,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986283620453492
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 0.025,
+      "cutoff": -4.128154060005486,
+      "tp": 87,
+      "fp": 13,
+      "macro_balanced_accuracy": 0.8994341939530779
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 7,
+      "alpha": 1.6,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 0.01,
+      "cutoff": -4.096145853860593,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986283620453492
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 0.025,
+      "cutoff": -4.129644615721691,
+      "tp": 87,
+      "fp": 13,
+      "macro_balanced_accuracy": 0.8993895445209813
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 15,
+      "alpha": 1.6,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 0.01,
+      "cutoff": -4.096172936761746,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986283620453492
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 0.025,
+      "cutoff": -4.131107044303086,
+      "tp": 87,
+      "fp": 13,
+      "macro_balanced_accuracy": 0.8994265404514289
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": false,
+      "leaves": 31,
+      "alpha": 1.6,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 0.01,
+      "cutoff": -4.097303417597696,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986595647170014
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 0.025,
+      "cutoff": -4.131561528712359,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8994711898835256
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 3,
+      "alpha": 1.6,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 0.01,
+      "cutoff": -4.09700459959278,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986595647170014
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 0.025,
+      "cutoff": -4.13042155369111,
+      "tp": 87,
+      "fp": 13,
+      "macro_balanced_accuracy": 0.8993943545257913
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 7,
+      "alpha": 1.6,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 0.01,
+      "cutoff": -4.09766123874262,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986235520405392
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 0.025,
+      "cutoff": -4.134165413413565,
+      "tp": 87,
+      "fp": 13,
+      "macro_balanced_accuracy": 0.8993545150985046
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 15,
+      "alpha": 1.6,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 0.01,
+      "cutoff": -4.097952881888263,
+      "tp": 87,
+      "fp": 12,
+      "macro_balanced_accuracy": 0.8986235520405392
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 0.025,
+      "cutoff": -4.135266504043964,
+      "tp": 87,
+      "fp": 13,
+      "macro_balanced_accuracy": 0.8993545150985046
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 0.05,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 0.1,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 0.2,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 0.4,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 0.8,
+      "cutoff": null
+    },
+    {
+      "equal": true,
+      "leaves": 31,
+      "alpha": 1.6,
+      "cutoff": null
+    }
+  ]
+}
