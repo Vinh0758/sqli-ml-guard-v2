@@ -50,9 +50,7 @@ def collect(frame, seen):
     return keep, counts
 
 
-@threadpool_limits.wrap(limits=2)
-def main():
-    torch.set_num_threads(2)
+def screening():
     extra = dev["exclude"]()
     with np.load(v["train"]["DATA"] / "v10/dev.npz") as p:
         used = set(p["keys"])
@@ -67,8 +65,10 @@ def main():
     with closing(sqlite3.connect(prior["DB"].as_uri()+"?mode=ro", uri=True)) as db:
         rows, counts = collect(frame, lambda k: k in extra or prior["digest"](k).hex() in used
             or db.execute("SELECT 1 FROM prior WHERE k=?", (prior["digest"](k),)).fetchone())
-    print(counts, flush=True)
-    report = dict(counts=counts, sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
+    return extra, used, paths, rows, counts
+
+
+def evaluate(rows, report):
     if rows:
         bundle = e["ev"]["v8"]["models"]()
         config = json.loads((ROOT / "reports/v13_selection.json").read_text())
@@ -83,6 +83,15 @@ def main():
         groups = [json.dumps(sorted(prior["shape"](group_key(t)) for t in a)) for a, _ in rows]
         report["v13"] = e["ev"]["metrics"](np.array([y for _, y in rows]), pred.astype(float),
             np.unique(groups, return_inverse=True)[1])
+
+
+@threadpool_limits.wrap(limits=2)
+def main():
+    torch.set_num_threads(2)
+    _, _, paths, rows, counts = screening()
+    print(counts, flush=True)
+    report = dict(counts=counts, sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths})
+    evaluate(rows, report)
     (ROOT / "reports/micro_validation.json").write_text(json.dumps(report, indent=2)+"\n")
 
 
