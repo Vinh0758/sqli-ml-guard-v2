@@ -14,6 +14,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 prep = runpy.run_path(str(ROOT / "scripts/109_v9_scores.py"))
 params = runpy.run_path(str(ROOT / "scripts/104_http_params.py"))
+from sqliguard.field_context import tagged
 from sqliguard.dataio import group_key
 from sqliguard.middleware import MAX_FIELDS, MAX_CHARS
 
@@ -26,7 +27,7 @@ def clean(urls, seen):
         if not isinstance(url, str):
             continue
         try:
-            values = [v for _, v in parse_qsl(url.partition("?")[2], max_num_fields=MAX_FIELDS) if v]
+            values = [tagged(k, v) for k, v in parse_qsl(url.partition("?")[2], max_num_fields=MAX_FIELDS) if v]
         except ValueError:
             continue
         if not values or any(len(s) > MAX_CHARS for s in values):

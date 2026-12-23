@@ -34,3 +34,4 @@
 | 2026-12-23 | V22 so sánh bốn cách tinh chỉnh V21, khảo sát thêm WAMM. | Kết hợp cân bằng và học từ V13 thắng trên dev nhưng giảm phát hiện so với V13 ở nhiều nguồn. Không đổi dịch vụ hoặc chấm frozen. Xem reports/v22_method.md. |
 | 2026-12-23 | V23 giảm trọng số khuôn lặp và kiểm tra bất đồng nhãn trong tập tinh chỉnh. | V13 cảnh báo 209/427 mẫu âm SQLIA. Không tự đổi nhãn. V23 chưa cải thiện nhất quán. Giữ V13 làm mốc. Xem reports/v23_method.md. |
 | 2026-12-23 | V24 kiểm tra 209 mẫu âm SQLIA bằng đối chứng ngẫu nhiên và phân tích cú pháp ngoại tuyến. | Không xóa hay đổi nhãn. Chưa thấy lợi ích nhất quán. Giữ V13 làm mốc. Xem reports/v24_method.md. |
+| 2026-12-23 | V25 hiệu chỉnh theo vai trò trường HTTP. Phần train mới sau lọc chỉ còn dương nên dùng riêng cho khảo sát. | Chỉ tìm kiếm đủ hai lớp. Giảm báo nhầm nhưng mất phát hiện. Giữ V13, không thay đổi dịch vụ. Xem reports/v25_method.md. |

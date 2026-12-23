@@ -17,6 +17,7 @@ import torch
 ROOT = Path(__file__).resolve().parents[1]
 dev = runpy.run_path(str(ROOT / "scripts/113_http_v10.py"))
 prior, v8 = dev["prior"], dev["v8"]
+from sqliguard.field_context import tagged
 from sqliguard.dataio import group_key
 from sqliguard.middleware import MAX_FIELDS
 
@@ -47,7 +48,7 @@ def collect(records):
             pairs = parse_qsl(url.partition("?")[2], max_num_fields=MAX_FIELDS, errors="strict")
         except ValueError:
             continue
-        fields = [v for _, v in pairs if group_key(v)]
+        fields = [tagged(k, v) for k, v in pairs if group_key(v)]
         if not fields:
             continue
         counts[label+"_query"] += 1

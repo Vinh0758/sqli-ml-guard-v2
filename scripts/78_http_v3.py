@@ -14,20 +14,21 @@ import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"src"))
+from sqliguard.field_context import tagged, json_fields
 from sqliguard.cascade import Cascade
 from sqliguard.charcnn import encode, predict
 from sqliguard.dataio import group_key
-from sqliguard.middleware import MAX_FIELDS, MAX_CHARS, json_values
+from sqliguard.middleware import MAX_FIELDS, MAX_CHARS
 from sqliguard.routing import load_candidate, V2
 
 
 def fields(text):
     header, _, body = text.replace("\r\n","\n").partition("\n\n")
     target = header.split("\n",1)[0].split(" ")[1]
-    values = [v for _,v in parse_qsl(target.partition("?")[2], max_num_fields=MAX_FIELDS) if v]
+    values = [tagged(k, v) for k,v in parse_qsl(target.partition("?")[2], max_num_fields=MAX_FIELDS) if v]
     mime = re.search(r"(?im)^content-type:\s*([^;\s]+)", header)
     if body and mime and (mime[1].lower()=="application/json" or mime[1].lower().endswith("+json")):
-        values.extend(v for v in json_values(body) if v)
+        values.extend(v for v in json_fields(body) if v)
     if len(values)>MAX_FIELDS or any(len(v)>MAX_CHARS for v in values):
         raise ValueError("Limit")
     return values

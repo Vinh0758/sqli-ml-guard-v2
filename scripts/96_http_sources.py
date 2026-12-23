@@ -13,8 +13,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
 sys.path.insert(0, str(ROOT / "src"))
+from sqliguard.field_context import tagged, json_fields
 from sqliguard.dataio import group_key
-from sqliguard.middleware import MAX_CHARS, MAX_FIELDS, json_values
+from sqliguard.middleware import MAX_CHARS, MAX_FIELDS
 
 http = runpy.run_path(str(ROOT / "scripts/78_http_v3.py"))
 FILES = ["micro_test0.parquet", "micro_test1.parquet", "waf_bench.jsonl", "waf_v2_test.parquet"]
@@ -58,11 +59,11 @@ def records(stats):
             if (row["category"], row["label"]) not in {("benign", "benign"), ("sqli", "malicious")}:
                 c["other_label"] += 1
                 continue
-            values = list((row["query"] or {}).values())
+            values = [tagged(k, v) for k, v in (row["query"] or {}).items()]
             if row["body"] and any(k.lower() == "content-type" and "application/json" in v.lower()
                                    for k, v in row["headers"].items()):
                 try:
-                    values.extend(json_values(row["body"]))
+                    values.extend(json_fields(row["body"]))
                 except (ValueError, RecursionError):
                     c["parse_error"] += 1
                     continue
@@ -78,7 +79,7 @@ def records(stats):
             c["other_label"] += 1
             continue
         try:
-            values = [v for _, v in parse_qsl(url.partition("?")[2], max_num_fields=MAX_FIELDS) if v]
+            values = [tagged(k, v) for k, v in parse_qsl(url.partition("?")[2], max_num_fields=MAX_FIELDS) if v]
         except ValueError:
             c["parse_error"] += 1
             continue

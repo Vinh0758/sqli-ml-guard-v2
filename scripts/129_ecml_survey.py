@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 index = runpy.run_path(str(ROOT / "scripts/128_ecml_index.py"))
 micro = index["micro"]
 prior = micro["prior"]
+from sqliguard.field_context import tagged
 from sqliguard.dataio import group_key
 from sqliguard.middleware import MAX_CHARS, MAX_FIELDS
 
@@ -43,7 +44,7 @@ def collect(samples, seen):
         y = int("SqlInjection" in labels)
         counts["sqli" if y else "valid"] += 1
         try:
-            values = [v for _, v in parse_qsl(query.lstrip("?"), errors="strict",
+            values = [tagged(k, v) for k, v in parse_qsl(query.lstrip("?"), errors="strict",
                                               max_num_fields=MAX_FIELDS) if v]
         except ValueError:
             values = []

@@ -1,0 +1,84 @@
+{
+  "http": {
+    "n": 576,
+    "positive": 73,
+    "fields": 697,
+    "groups": 378,
+    "known": 508,
+    "json": 3
+  },
+  "ecml": {
+    "n": 3457,
+    "positive": 292,
+    "fields": 9943,
+    "groups": 1613,
+    "known": 1,
+    "json": 0
+  },
+  "vyy": {
+    "n": 167,
+    "positive": 112,
+    "fields": 274,
+    "groups": 115,
+    "known": 173,
+    "json": 8
+  },
+  "web19": {
+    "n": 6,
+    "positive": 6,
+    "fields": 6,
+    "groups": 6,
+    "known": 6,
+    "json": 0
+  },
+  "llm19": {
+    "n": 75,
+    "positive": 6,
+    "fields": 130,
+    "groups": 18,
+    "known": 130,
+    "json": 117
+  },
+  "modsec": {
+    "n": 5361,
+    "positive": 5308,
+    "fields": 10675,
+    "groups": 4072,
+    "known": 6,
+    "json": 0
+  },
+  "micro": {
+    "n": 21,
+    "positive": 21,
+    "fields": 21,
+    "groups": 19,
+    "known": 21,
+    "json": 0
+  },
+  "wamm": {
+    "n": 505,
+    "positive": 392,
+    "fields": 511,
+    "groups": 235,
+    "known": 178,
+    "json": 0
+  },
+  "filter": {
+    "raw": 169178,
+    "benign": 111780,
+    "out_of_scope": 98319,
+    "overlap_rows": 67074,
+    "sqli": 57398,
+    "mixed_groups": 0,
+    "kept_sqli": 3365,
+    "file_rows": 300168
+  },
+  "train": {
+    "n": 3365,
+    "positive": 3365,
+    "fields": 3365,
+    "groups": 2821,
+    "known": 3365,
+    "json": 0
+  }
+}
