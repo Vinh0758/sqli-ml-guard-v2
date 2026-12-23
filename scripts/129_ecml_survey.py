@@ -64,9 +64,7 @@ def collect(samples, seen):
     return rows, counts
 
 
-@threadpool_limits.wrap(limits=2)
-def main():
-    torch.set_num_threads(2)
+def screened():
     path = ROOT / "data/raw/ecml_blob.zip"
     data = path.read_bytes()
     if hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest() != BLOB:
@@ -86,6 +84,13 @@ def main():
     if not counts["sqli"] or not counts["valid"]:
         raise ValueError("Unexpected class names")
     report = dict(counts=counts, sha256=hashlib.sha256(data).hexdigest(), extra_keys=len(extra))
+    return rows, report
+
+
+@threadpool_limits.wrap(limits=2)
+def main():
+    torch.set_num_threads(2)
+    rows, report = screened()
     micro["evaluate"](rows, report)
     (ROOT / "reports/ecml_survey.json").write_text(json.dumps(report, indent=2)+"\n")
 
