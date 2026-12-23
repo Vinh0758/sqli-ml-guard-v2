@@ -1,0 +1,28 @@
+{
+  "counts": {
+    "raw": 120000,
+    "benign": 71953,
+    "overlap_rows": 43517,
+    "sqli": 3335,
+    "out_of_scope": 10769,
+    "previous_source": 20979,
+    "mixed_groups": 0,
+    "kept_sqli": 21
+  },
+  "sha256": {
+    "micro_val0.parquet": "b68b89ba52c48a3f7803f3969b4c7d6527d5fcee2b4aaf836e140bc88ce8ee30",
+    "micro_val1.parquet": "c593052fe75bf765fc3d192916c2bf3b9cc29394f3808b1c8a0d701eeca5378e"
+  },
+  "v13": {
+    "recall": {
+      "n": 21,
+      "groups": 19,
+      "count": 14.0,
+      "rate": 0.6666666666666666,
+      "ci95": [
+        0.42857142857142855,
+        0.8947368421052632
+      ]
+    }
+  }
+}
