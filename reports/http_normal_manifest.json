@@ -1,0 +1,10 @@
+{
+  "url": "https://downloads.openappsec.io/waf-comparison-project/legitimate.zip",
+  "etag": "\"7f7b53e6e8d780e4d390c8070bffce88-71\"",
+  "files": 16,
+  "raw": 13326,
+  "retained": 160,
+  "overlap": 0,
+  "sha256": "768578e318a834c006fdbdbc35e470c6d5c12de615a728bdd6776e2f95479125",
+  "status": "unscored"
+}

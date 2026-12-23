@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "raw": 560000,
+    "mixed": 0,
+    "positive": 151,
+    "negative": 0
+  },
+  "sha256": {
+    "micro_train0.parquet": "9cc88cbe063cc3f1604a58f6b3c3de12c473a8c8c04e5e87508b54b32d1cf6c6",
+    "micro_train1.parquet": "f5c22911a33ad6edb63ffaa9bf0cb13f6b80f19e2ee5a8be58efb3971399a513",
+    "micro_train2.parquet": "0dd5cc3c2330b08692c0c4c8b23507d83aa424718ff246e726c67a08044da333",
+    "micro_train3.parquet": "d2cb6197f4dc3a37a91bad2797859411d8d7ba4733400182632979a7f6a60e55",
+    "micro_train4.parquet": "bdae60e36b501d263da523184476bbb7a63a42a8f32a8a8ea960a46f09d57315",
+    "micro_train5.parquet": "569911cecf816c176eba513a4161a17c939bdc9e8ebf2c0f3cf91ef659b2b2d1"
+  }
+}

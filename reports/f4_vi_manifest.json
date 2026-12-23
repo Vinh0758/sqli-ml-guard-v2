@@ -1,0 +1,10 @@
+{
+  "version": "f4_vi_v1",
+  "rows": 300,
+  "patterns": 25,
+  "sha256": "13e76a9f4a7732e28a79ed6d20c47009ee9159fbc51ce02eb81b8ff612081fbb",
+  "overlap": 0,
+  "ai_assisted": true,
+  "review_sample": 30,
+  "status": "unscored_pending_human_review"
+}

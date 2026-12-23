@@ -15,17 +15,18 @@ from sqliguard.charcnn import encode, predict
 from sqliguard.dataio import group_key
 
 
-def requests(known):
+def requests(known, *, include_source=False):
     http = runpy.run_path(str(ROOT / "scripts/96_http_sources.py"))
     index = pd.read_csv(ROOT / "data/processed/http_external/index.csv")
     wanted = {(r.file, r.index): (r.request_label, r.fields) for r in index.itertuples()}
     rows = []
-    for *_, file, i, label, values in http["records"]({s: Counter() for s in ("micro", "bench", "waf_v2")}):
+    for source, file, i, label, values in http["records"]({s: Counter() for s in ("micro", "bench", "waf_v2")}):
         if (file, i) not in wanted:
             continue
         if wanted.pop((file, i)) != (label, len(values)) or known.intersection(map(group_key, values)):
             raise ValueError("Changed or overlapping HTTP row")
-        rows.append((values, int(label == "sqli")))
+        item = (values, int(label == "sqli"))
+        rows.append((*item, source) if include_source else item)
     if wanted or len(rows) != 576:
         raise ValueError("Incomplete HTTP survey")
     return rows
