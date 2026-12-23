@@ -1,0 +1,27 @@
+{
+  "no_alert": {
+    "n": 218,
+    "median_chars": 93.5,
+    "prefix": {
+      "other": 113,
+      "select": 75,
+      "create": 24,
+      "insert": 5,
+      "delete": 1
+    }
+  },
+  "alert": {
+    "n": 209,
+    "median_chars": 140.0,
+    "prefix": {
+      "select": 126,
+      "other": 29,
+      "insert": 24,
+      "create": 21,
+      "with": 4,
+      "update": 3,
+      "delete": 1,
+      "drop": 1
+    }
+  }
+}

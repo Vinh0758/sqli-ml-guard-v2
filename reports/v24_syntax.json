@@ -1,0 +1,19 @@
+{
+  "no_alert": {
+    "unresolved": 117,
+    "Create": 22,
+    "Delete": 1,
+    "Insert": 5,
+    "Select": 73
+  },
+  "alert": {
+    "unresolved": 55,
+    "Create": 14,
+    "Delete": 1,
+    "Drop": 1,
+    "Insert": 24,
+    "Select": 103,
+    "Union": 8,
+    "Update": 3
+  }
+}

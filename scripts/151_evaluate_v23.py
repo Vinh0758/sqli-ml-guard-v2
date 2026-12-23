@@ -32,11 +32,11 @@ def sources():
 
 
 @threadpool_limits.wrap(limits=2)
-def main():
-    student["main"](OUT, ("mild", "sqrt", "equal"))
-    config = json.loads((ROOT / "reports/v23_selection.json").read_text())
-    chosen = config["selected"]["arm"]
-    nets = {k: (student["load"](r, OUT), r["cutoff"]) for k, r in config["arms"].items()}
+def main(out=OUT, names=("mild", "sqrt", "equal"), target=None):
+    student["main"](out, names)
+    config = json.loads((ROOT / f"reports/{out.name}_selection.json").read_text())
+    chosen = target or config["selected"]["arm"]
+    nets = {k: (student["load"](r, out), r["cutoff"]) for k, r in config["arms"].items()}
     ref = json.loads((ROOT / "reports/v22_selection.json").read_text())["selected"]
     nets["v22"] = (student["load"](ref), ref["cutoff"])
     historical = json.loads((ROOT / "reports/v22_http.json").read_text())
@@ -44,7 +44,7 @@ def main():
     mono = joblib.load(v["MODEL"])
     if bundle[-1] != prep["sel"]["base"]["REF"]["hashes"]:
         raise ValueError("Base weights changed")
-    report = dict(selected=chosen)
+    report = dict(selected=chosen, development_winner=config["selected"]["arm"])
     for name, rows in sources():
         if name == "http":
             def classify(key, fields):
@@ -54,7 +54,7 @@ def main():
             report["benchmark"] = old["benchmark"](rows, {
                 "v13": lambda a: prep["sel"]["original"](a, np.array([0]), bundle, mono)[0],
                 "v22": lambda a: classify("v22", a),
-                "v23": lambda a: classify(chosen, a)})
+                out.name: lambda a: classify(chosen, a)})
             print(report["benchmark"], flush=True)
         texts = [s for a, _ in rows for s in a]
         starts = np.cumsum([0]+[len(a) for a, _ in rows[:-1]])
@@ -76,9 +76,13 @@ def main():
                 if item["count"] != historical[name][prev][metric]["count"]:
                     raise ValueError(f"Changed reference {name} {key}")
             result["vs_"+key] = transitions(predictions[key], predictions[chosen], y)
+        if "control" in predictions:
+            if not np.array_equal(predictions["control"], predictions["v22"]):
+                raise ValueError("Control does not reproduce V22")
+            result["vs_random"] = transitions(predictions["random"], predictions[chosen], y)
         print(name, result["vs_v22"], flush=True)
         report[name] = result
-    (ROOT / "reports/v23_http.json").write_text(json.dumps(report, indent=2)+"\n")
+    (ROOT / f"reports/{out.name}_http.json").write_text(json.dumps(report, indent=2)+"\n")
 
 
 if __name__ == "__main__":
