@@ -1,0 +1,330 @@
+{
+  "hashes": [
+    "935e2dd567da9c0e66d549c4c91349e7171cf9396bcfa73595c52df04cdea137",
+    "1ec4059fefe1f2a7d888cfaf9ae69e1498ae2be45096ea9c47c3d585ca60fbfe",
+    "b2c20259bb4d9c460e230404def0ed5b3fc3f8258d0f7b91d121139dc6c27e92",
+    "54c7c4ce1a51164c2c99c76b8f33250b9fcc9f4d4e0f2b3f0243b1d435c8724d"
+  ],
+  "fit": 54109,
+  "selected": {
+    "cutoff": 0.7660241577461493,
+    "tp": 67,
+    "fp": 14,
+    "validation": {
+      "kaggle": {
+        "tp": 33,
+        "tn": 141,
+        "positive": 35,
+        "negative": 141
+      },
+      "rb": {
+        "tp": 12058,
+        "tn": 34650,
+        "positive": 12058,
+        "negative": 34650
+      },
+      "mendeley": {
+        "tp": 3904,
+        "tn": 4535,
+        "positive": 4505,
+        "negative": 4628
+      }
+    },
+    "leaves": 0,
+    "equal_sources": true,
+    "positive": 151,
+    "negative": 344
+  },
+  "trials": [
+    {
+      "cutoff": 0.7707870233232704,
+      "tp": 66,
+      "fp": 15,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 3892,
+          "tn": 4538,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 0,
+      "equal_sources": false,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.9287356205471856,
+      "tp": 60,
+      "fp": 14,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 3516,
+          "tn": 4582,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 3,
+      "equal_sources": false,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.9437046981858038,
+      "tp": 53,
+      "fp": 15,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 3111,
+          "tn": 4612,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 7,
+      "equal_sources": false,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.9641346344427693,
+      "tp": 50,
+      "fp": 15,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 2985,
+          "tn": 4622,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 15,
+      "equal_sources": false,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.970453090802013,
+      "tp": 47,
+      "fp": 17,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 3024,
+          "tn": 4622,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 31,
+      "equal_sources": false,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.7660241577461493,
+      "tp": 67,
+      "fp": 14,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 3904,
+          "tn": 4535,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 0,
+      "equal_sources": true,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.9281602781474191,
+      "tp": 61,
+      "fp": 17,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 3547,
+          "tn": 4577,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 3,
+      "equal_sources": true,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.9490906229360363,
+      "tp": 50,
+      "fp": 16,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 3133,
+          "tn": 4611,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 7,
+      "equal_sources": true,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.9729021153012941,
+      "tp": 46,
+      "fp": 15,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 2927,
+          "tn": 4622,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 15,
+      "equal_sources": true,
+      "positive": 151,
+      "negative": 344
+    },
+    {
+      "cutoff": 0.9794962688896196,
+      "tp": 45,
+      "fp": 15,
+      "validation": {
+        "kaggle": {
+          "tp": 33,
+          "tn": 141,
+          "positive": 35,
+          "negative": 141
+        },
+        "rb": {
+          "tp": 12058,
+          "tn": 34650,
+          "positive": 12058,
+          "negative": 34650
+        },
+        "mendeley": {
+          "tp": 2988,
+          "tn": 4621,
+          "positive": 4505,
+          "negative": 4628
+        }
+      },
+      "leaves": 31,
+      "equal_sources": true,
+      "positive": 151,
+      "negative": 344
+    }
+  ]
+}
