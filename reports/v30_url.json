@@ -1,0 +1,25 @@
+{
+  "sha256": "3a51eff19abb9ffe95039442a0de0fac4506b42053a45751f70f80748a5a28ad",
+  "raw": 3455,
+  "filters": {
+    "prior_overlap": 1052,
+    "empty_or_outside_limits": 172,
+    "repeats": 790,
+    "conflicting_groups": 0
+  },
+  "kept": 1441,
+  "by_code": {
+    "0": {
+      "n": 420,
+      "v28": 16,
+      "v29": 27,
+      "v30": 29
+    },
+    "1": {
+      "n": 1021,
+      "v28": 1020,
+      "v29": 1021,
+      "v30": 1021
+    }
+  }
+}

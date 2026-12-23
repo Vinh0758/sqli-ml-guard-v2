@@ -1,0 +1,7 @@
+{
+  "sha256": "2ce260a469b2bbbf1b54b58df565595f6683a3fda78bc04d7036687bcfa79544",
+  "svm_sha256": "3e1615ac80b288791ad4164ca0baf909c2c11c13bc9b121e0e9bf1f1509766c4",
+  "threshold": 0.37732572989758784,
+  "oof_tp": 113,
+  "oof_fp": 6
+}

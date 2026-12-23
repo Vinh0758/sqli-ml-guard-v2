@@ -39,3 +39,4 @@
 | 2026-12-23 | V27 tối ưu hàng rà soát, kiểm tra 14.028 quyết định và khảo sát 2.224 bình luận UIT-ViSFD. | Giữ V13, chưa tự động chặn. Xem reports/v27_method.md. |
 | 2026-12-23 | V28 thử Extra Trees trên năm điểm, khảo sát 3.165 câu UIT-VSFC. | Giữ V27 do V28 giảm phát hiện trên WAMM và ModSecurity. Xem reports/v28_method.md. |
 | 2026-12-23 | V29 huấn luyện lại SVM TF-IDF trên 182.727 mẫu và khảo sát 54 mẫu SQLi mới sau lọc. | Giữ V27, xem reports/v29_method.md. |
+| 2026-12-23 | V30 kết hợp sáu điểm, khảo sát 1.441 nhóm URL mới. | HTTP cải thiện so với V29, ECML tăng báo nhầm. Xem reports/v30_method.md. |
