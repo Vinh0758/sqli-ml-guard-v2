@@ -41,7 +41,7 @@ def main():
     (ROOT / "reports/v27_visfd.json").write_text(json.dumps(out, indent=2)+"\n")
 
 
-def screen(series):
+def screen(series, *, observe=None):
     unique = {}
     for t in series.dropna():
         if group_key(t):
@@ -56,6 +56,8 @@ def screen(series):
             keep[k] = t
     db.close()
     for name, rows in cache["datasets"]():
+        if observe is not None:
+            observe(name, rows)
         for fields, _ in rows:
             for t in fields:
                 keep.pop(group_key(t), None)
