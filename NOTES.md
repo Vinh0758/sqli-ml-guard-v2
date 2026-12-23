@@ -27,3 +27,4 @@
 | 2026-12-23 | V13 thử hiệu chỉnh đơn điệu sau V12, khảo sát UIT-ViQuAD và Banking77. | Giữ ở mức nghiên cứu. Không chấm frozen, không đổi dịch vụ. Xem reports/v13_method.md. |
 | 2026-12-23 | V14 giữ nguyên số cảnh báo cao trên Amazon Nhật. V15 thử nới ngưỡng chuyển rà soát. | V15 hạ ưu tiên một số SQLi. Giữ V13 làm mốc, không triển khai. Xem reports/v14_v15_method.md. |
 | 2026-12-23 | V16 thử MLP sau V15. Mở rộng tiêu chí Mendeley và thêm điều kiện giảm điểm sau khi xem kết quả phát triển. | Giảm 22 báo nhầm ECML nhưng mất 1 phát hiện ModSec-WP và 3 Mendeley. Giữ V13 làm mốc. Xem reports/v16_method.md. |
+| 2026-12-23 | Thử V17 và V18, sau đó hạ sàn điểm trên tập phát triển. | V18 ngưỡng thấp tăng phát hiện nhưng tăng báo nhầm ECML. Giữ V13. Xem reports/v17_v18_method.md. |

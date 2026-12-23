@@ -1,0 +1,92 @@
+{
+  "selected": {
+    "leaves": "char_wb",
+    "budget": 0,
+    "cutoff": -0.5499673080851756,
+    "tp": 5,
+    "fp": 0,
+    "sha256": "4620626e1fd42e15531e7932c50e92706735cd419f8de387473dc91c372b8330"
+  },
+  "trials": [
+    {
+      "leaves": "char",
+      "budget": 0,
+      "cutoff": -0.7743207574045613,
+      "tp": 2,
+      "fp": 0,
+      "sha256": "11195c999ff4b7416f92227fcc2cb9927170ae395d3bd72c8d34358a96d58aef"
+    },
+    {
+      "leaves": "char",
+      "budget": 1,
+      "cutoff": -0.7838090984926789,
+      "tp": 2,
+      "fp": 1,
+      "sha256": "11195c999ff4b7416f92227fcc2cb9927170ae395d3bd72c8d34358a96d58aef"
+    },
+    {
+      "leaves": "char",
+      "budget": 2,
+      "cutoff": -0.8077147653035573,
+      "tp": 2,
+      "fp": 2,
+      "sha256": "11195c999ff4b7416f92227fcc2cb9927170ae395d3bd72c8d34358a96d58aef"
+    },
+    {
+      "leaves": "char",
+      "budget": 3,
+      "cutoff": -0.8233827339215838,
+      "tp": 2,
+      "fp": 3,
+      "sha256": "11195c999ff4b7416f92227fcc2cb9927170ae395d3bd72c8d34358a96d58aef"
+    },
+    {
+      "leaves": "char",
+      "budget": 4,
+      "cutoff": -0.8383391348089203,
+      "tp": 3,
+      "fp": 4,
+      "sha256": "11195c999ff4b7416f92227fcc2cb9927170ae395d3bd72c8d34358a96d58aef"
+    },
+    {
+      "leaves": "char_wb",
+      "budget": 0,
+      "cutoff": -0.5499673080851756,
+      "tp": 5,
+      "fp": 0,
+      "sha256": "4620626e1fd42e15531e7932c50e92706735cd419f8de387473dc91c372b8330"
+    },
+    {
+      "leaves": "char_wb",
+      "budget": 1,
+      "cutoff": -0.5984179039272243,
+      "tp": 5,
+      "fp": 1,
+      "sha256": "4620626e1fd42e15531e7932c50e92706735cd419f8de387473dc91c372b8330"
+    },
+    {
+      "leaves": "char_wb",
+      "budget": 2,
+      "cutoff": -0.6063973422701313,
+      "tp": 5,
+      "fp": 2,
+      "sha256": "4620626e1fd42e15531e7932c50e92706735cd419f8de387473dc91c372b8330"
+    },
+    {
+      "leaves": "char_wb",
+      "budget": 3,
+      "cutoff": -0.6096945698239292,
+      "tp": 5,
+      "fp": 3,
+      "sha256": "4620626e1fd42e15531e7932c50e92706735cd419f8de387473dc91c372b8330"
+    },
+    {
+      "leaves": "char_wb",
+      "budget": 4,
+      "cutoff": -0.6609884593641367,
+      "tp": 5,
+      "fp": 4,
+      "sha256": "4620626e1fd42e15531e7932c50e92706735cd419f8de387473dc91c372b8330"
+    }
+  ]
+}

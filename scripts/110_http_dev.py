@@ -37,8 +37,7 @@ def clean(urls, seen):
     return list(groups.values())
 
 
-def main():
-    torch.set_num_threads(2)
+def development():
     path = ROOT / "data/raw/waf_v2_eval.parquet"
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA:
         raise ValueError("Different WAF evaluation file")
@@ -52,7 +51,13 @@ def main():
             raise ValueError("Rebuild prior index")
         rows = clean(normal, lambda k: k in added or db.execute(
             "SELECT 1 FROM prior WHERE k=?", (prior["digest"](k),)).fetchone())
-    print(len(frame), len(normal), len(rows), flush=True)
+    return rows, len(frame), len(normal)
+
+
+def main():
+    torch.set_num_threads(2)
+    rows, raw, n_normal = development()
+    print(raw, n_normal, len(rows), flush=True)
     if not rows:
         raise ValueError("No eligible requests")
     bundle = prep["v8"]["models"]()
@@ -60,7 +65,7 @@ def main():
     starts = np.cumsum([0] + [len(values) for values in rows[:-1]])
     prep["OUT"].mkdir(parents=True, exist_ok=True)
     np.savez(prep["OUT"] / "http.npz", starts=starts, cnn=cnn, lr=lr, hashes=bundle[-1])
-    stats = dict(sha256=SHA, raw=len(frame), normal=len(normal), retained=len(rows), fields=len(lr))
+    stats = dict(sha256=SHA, raw=raw, normal=n_normal, retained=len(rows), fields=len(lr))
     (ROOT / "reports/v9_http_dev.json").write_text(json.dumps(stats, indent=2)+"\n")
 
 

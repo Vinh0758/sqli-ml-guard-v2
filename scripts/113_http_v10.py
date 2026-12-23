@@ -63,14 +63,19 @@ def collect(seen):
     return [(s, y) for s, y in groups.values() if y >= 0], counts, hashes
 
 
-def main():
-    torch.set_num_threads(2)
+def development():
     extra = exclude()
     with closing(sqlite3.connect(prior["DB"].as_uri()+"?mode=ro", uri=True)) as db:
         if db.execute("SELECT COUNT(*) FROM prior").fetchone()[0] != 2715700:
             raise ValueError("Prior index changed")
         rows, counts, hashes = collect(lambda k: k in extra or db.execute(
             "SELECT 1 FROM prior WHERE k=?", (prior["digest"](k),)).fetchone())
+    return rows, counts, hashes
+
+
+def main():
+    torch.set_num_threads(2)
+    rows, counts, hashes = development()
     texts = [s for s, _ in rows]
     y = np.array([label for _, label in rows])
     counts.update(positive=int(y.sum()), negative=int((y == 0).sum()))
