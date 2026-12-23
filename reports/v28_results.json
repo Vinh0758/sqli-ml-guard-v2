@@ -1,0 +1,125 @@
+{
+  "threshold": 0.44129599717078083,
+  "sources": {
+    "dev": {
+      "n_pos": 151,
+      "n_neg": 344,
+      "old_tp": 88,
+      "old_fp": 13,
+      "tp": 95,
+      "fp": 6,
+      "gained": 15,
+      "lost": 8,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "http": {
+      "n_pos": 73,
+      "n_neg": 503,
+      "old_tp": 55,
+      "old_fp": 19,
+      "tp": 59,
+      "fp": 18,
+      "gained": 5,
+      "lost": 1,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "ecml": {
+      "n_pos": 292,
+      "n_neg": 3165,
+      "old_tp": 264,
+      "old_fp": 372,
+      "tp": 261,
+      "fp": 307,
+      "gained": 5,
+      "lost": 8,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "vyy": {
+      "n_pos": 112,
+      "n_neg": 55,
+      "old_tp": 112,
+      "old_fp": 0,
+      "tp": 111,
+      "fp": 0,
+      "gained": 0,
+      "lost": 1,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "web19": {
+      "n_pos": 6,
+      "n_neg": 0,
+      "old_tp": 4,
+      "old_fp": 0,
+      "tp": 4,
+      "fp": 0,
+      "gained": 0,
+      "lost": 0,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "llm19": {
+      "n_pos": 6,
+      "n_neg": 69,
+      "old_tp": 6,
+      "old_fp": 17,
+      "tp": 6,
+      "fp": 16,
+      "gained": 0,
+      "lost": 0,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "modsec": {
+      "n_pos": 5308,
+      "n_neg": 53,
+      "old_tp": 5307,
+      "old_fp": 7,
+      "tp": 5243,
+      "fp": 3,
+      "gained": 0,
+      "lost": 64,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "micro": {
+      "n_pos": 21,
+      "n_neg": 0,
+      "old_tp": 14,
+      "old_fp": 0,
+      "tp": 17,
+      "fp": 0,
+      "gained": 3,
+      "lost": 0,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "wamm": {
+      "n_pos": 392,
+      "n_neg": 113,
+      "old_tp": 336,
+      "old_fp": 11,
+      "tp": 317,
+      "fp": 1,
+      "gained": 5,
+      "lost": 24,
+      "recovered": 0,
+      "recovered_groups": 0
+    },
+    "vyy_positive": {
+      "n_pos": 3365,
+      "n_neg": 0,
+      "old_tp": 3282,
+      "old_fp": 0,
+      "tp": 3307,
+      "fp": 0,
+      "gained": 56,
+      "lost": 31,
+      "recovered": 6,
+      "recovered_groups": 6
+    }
+  }
+}

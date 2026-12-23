@@ -28,6 +28,20 @@ def main():
         raise ValueError("Unexpected UIT-ViSFD archive")
     with ZipFile(path) as archive:
         series = pd.read_csv(archive.open("Test.csv"))["comment"]
+    unique, keep = screen(series)
+    texts = list(keep.values())
+    margin = bench["load"]()
+    model, threshold = bench["config"]()
+    x = np.column_stack([margin(i, texts) for i in range(5)])
+    result = np.array([route(row.__getitem__, model, threshold) for row in x])
+    out = dict(sha256=sha, rows=len(series), unique=len(unique), screened=len(texts),
+               primary=int(sum(result == 1)), additional=int(sum(result == 2)),
+               unanimous=int((x >= 0).all(1).sum()), alert_rate=float((result > 0).mean()))
+    print(out)
+    (ROOT / "reports/v27_visfd.json").write_text(json.dumps(out, indent=2)+"\n")
+
+
+def screen(series):
     unique = {}
     for t in series.dropna():
         if group_key(t):
@@ -46,16 +60,7 @@ def main():
             for t in fields:
                 keep.pop(group_key(t), None)
         print(name, len(keep), flush=True)
-    texts = list(keep.values())
-    margin = bench["load"]()
-    model, threshold = bench["config"]()
-    x = np.column_stack([margin(i, texts) for i in range(5)])
-    result = np.array([route(row.__getitem__, model, threshold) for row in x])
-    out = dict(sha256=sha, rows=len(series), unique=len(unique), screened=len(texts),
-               primary=int(sum(result == 1)), additional=int(sum(result == 2)),
-               unanimous=int((x >= 0).all(1).sum()), alert_rate=float((result > 0).mean()))
-    print(out)
-    (ROOT / "reports/v27_visfd.json").write_text(json.dumps(out, indent=2)+"\n")
+    return unique, keep
 
 
 if __name__ == "__main__":
