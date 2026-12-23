@@ -31,13 +31,10 @@ def clean(series, seen):
     return len(unique), {k: t for k, t in unique.items() if not seen(k)}
 
 
-@threadpool_limits.wrap(limits=2)
-def main():
-    torch.set_num_threads(2)
+def datasets():
     extra, used, _, previous, _ = micro["screening"]()
     extra.update(group_key(t) for fields, _ in previous for t in fields)
     prior = micro["prior"]
-    report = {}
     with closing(sqlite3.connect(prior["DB"].as_uri()+"?mode=ro", uri=True)) as db:
         def seen(k):
             h = prior["digest"](k)
@@ -59,9 +56,17 @@ def main():
                 result = dict(file=name, raw=len(part), distinct=int(part["query"].nunique()),
                               normalized=n, kept=len(values))
                 print(locale, result, flush=True)
-                micro["evaluate"]([([t], 0) for t in values.values()], result)
-                report[locale] = result
-                print(result.get("v13"), flush=True)
+                yield locale, values, result
+
+
+@threadpool_limits.wrap(limits=2)
+def main():
+    torch.set_num_threads(2)
+    report = {}
+    for locale, values, result in datasets():
+        micro["evaluate"]([([t], 0) for t in values.values()], result)
+        report[locale] = result
+        print(result.get("v13"), flush=True)
     (ROOT / "reports/shopping_survey.json").write_text(json.dumps(report, indent=2)+"\n")
 
 

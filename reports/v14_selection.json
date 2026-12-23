@@ -1,0 +1,230 @@
+{
+  "fit": 54109,
+  "weak_es": 14999,
+  "selected": {
+    "positive_review": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "weight": 0.0,
+    "leaves": 3,
+    "cutoff": 0.004079814035276208,
+    "http_tp": 87,
+    "http_fp": 13,
+    "jp_high": 497
+  },
+  "trials": [
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.0,
+      "leaves": 3,
+      "cutoff": 0.004079814035276208,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.0,
+      "leaves": 7,
+      "cutoff": 0.003648757179021364,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.0,
+      "leaves": 15,
+      "cutoff": 0.001986253653023882,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.1,
+      "leaves": 3,
+      "cutoff": 0.0031847095250819024,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.1,
+      "leaves": 7,
+      "cutoff": 0.002429083110577281,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.1,
+      "leaves": 15,
+      "cutoff": 0.0013204716000388623,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.5,
+      "leaves": 3,
+      "cutoff": 0.002943118613891329,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.5,
+      "leaves": 7,
+      "cutoff": 0.0016432596549199633,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 0.5,
+      "leaves": 15,
+      "cutoff": 0.0013641059590446007,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 1.0,
+      "leaves": 3,
+      "cutoff": 0.00267347331974484,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 1.0,
+      "leaves": 7,
+      "cutoff": 0.002423287226767123,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 1.0,
+      "leaves": 15,
+      "cutoff": 0.0008009716892479446,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 3.0,
+      "leaves": 3,
+      "cutoff": 0.0028955676556939283,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 3.0,
+      "leaves": 7,
+      "cutoff": 0.001858781416622329,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    },
+    {
+      "positive_review": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "weight": 3.0,
+      "leaves": 15,
+      "cutoff": 0.001172907295633864,
+      "http_tp": 87,
+      "http_fp": 13,
+      "jp_high": 497
+    }
+  ]
+}
