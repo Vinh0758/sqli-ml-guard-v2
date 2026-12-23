@@ -31,3 +31,4 @@
 | 2026-12-23 | V19 kết hợp V16 và V18, thử thêm khoảng cách 0,1 sau khi thấy ngưỡng sát mẫu âm phát triển. | Hai nguồn bổ sung không tăng phát hiện. Báo nhầm tăng trên ECML. Giữ V13. Xem reports/v19_method.md. |
 | 2026-12-23 | Huấn luyện Transformer nhẹ V20 và đo trên CPU. | Suy luận nhanh hơn nhưng giảm số phát hiện ở cả bảy nguồn. Giữ V13 làm mốc. Xem reports/v20_method.md. |
 | 2026-12-23 | V21 thêm nhánh CNN cục bộ và mở rộng lên 256 byte. | Cải thiện so với V20 trên 5/7 nguồn nhưng mất nhiều phát hiện ModSec-WP. Giữ V13 làm mốc, không triển khai. Xem reports/v21_method.md. |
+| 2026-12-23 | V22 so sánh bốn cách tinh chỉnh V21, khảo sát thêm WAMM. | Kết hợp cân bằng và học từ V13 thắng trên dev nhưng giảm phát hiện so với V13 ở nhiều nguồn. Không đổi dịch vụ hoặc chấm frozen. Xem reports/v22_method.md. |

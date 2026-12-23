@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "rows": 859293,
+    "Normal": 476674,
+    "out_of_scope": 660349,
+    "overlap": 64374,
+    "SQL Injection": 249100,
+    "repeat": 526,
+    "mixed": 20,
+    "negative": 113,
+    "positive": 392
+  },
+  "sha256": "aa23dcba478562eb87f521ae19d43c4e8385b990286565ba169a53ae2a45c748"
+}

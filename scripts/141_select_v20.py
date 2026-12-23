@@ -32,8 +32,7 @@ def select(positive, negative, budget=13):
                 fp=int((negative.astype(float) >= t).sum()))
 
 
-def main(factory=TinyTransformer, limit=128, out=training["OUT"]):
-    torch.set_num_threads(2)
+def development():
     p = runpy.run_path(str(ROOT / "scripts/113_http_v10.py"))["development"]()[0]
     n = runpy.run_path(str(ROOT / "scripts/110_http_dev.py"))["development"]()[0]
     if len(p) != 151 or len(n) != 344 or not all(y == 1 for _, y in p):
@@ -41,10 +40,16 @@ def main(factory=TinyTransformer, limit=128, out=training["OUT"]):
     rows = [[s] for s, _ in p]+n
     starts = np.cumsum([0]+[len(a) for a in rows[:-1]])
     texts = [t for a in rows for t in a]
+    return texts, starts, len(p)
+
+
+def main(factory=TinyTransformer, limit=128, out=training["OUT"]):
+    torch.set_num_threads(2)
+    texts, starts, split = development()
     trials = []
     for epoch in range(1, 5):
         values = np.maximum.reduceat(score(load(epoch, factory, out), texts, limit), starts)
-        trials.append(dict(epoch=epoch, **select(values[:len(p)], values[len(p):])))
+        trials.append(dict(epoch=epoch, **select(values[:split], values[split:])))
     selected = max(trials, key=lambda row: (row["tp"], -row["fp"], -row["epoch"]))
     print(trials)
     (ROOT / f"reports/{out.name}_selection.json").write_text(json.dumps(dict(
