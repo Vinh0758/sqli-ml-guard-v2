@@ -29,3 +29,4 @@
 | 2026-12-23 | V16 thử MLP sau V15. Mở rộng tiêu chí Mendeley và thêm điều kiện giảm điểm sau khi xem kết quả phát triển. | Giảm 22 báo nhầm ECML nhưng mất 1 phát hiện ModSec-WP và 3 Mendeley. Giữ V13 làm mốc. Xem reports/v16_method.md. |
 | 2026-12-23 | Thử V17 và V18, sau đó hạ sàn điểm trên tập phát triển. | V18 ngưỡng thấp tăng phát hiện nhưng tăng báo nhầm ECML. Giữ V13. Xem reports/v17_v18_method.md. |
 | 2026-12-23 | V19 kết hợp V16 và V18, thử thêm khoảng cách 0,1 sau khi thấy ngưỡng sát mẫu âm phát triển. | Hai nguồn bổ sung không tăng phát hiện. Báo nhầm tăng trên ECML. Giữ V13. Xem reports/v19_method.md. |
+| 2026-12-23 | Huấn luyện Transformer nhẹ V20 và đo trên CPU. | Suy luận nhanh hơn nhưng giảm số phát hiện ở cả bảy nguồn. Giữ V13 làm mốc. Xem reports/v20_method.md. |

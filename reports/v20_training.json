@@ -1,0 +1,31 @@
+{
+  "train_sha256": "3a7a31844d958bfe3a3f2f904fdba9604b158b5975c5009c2c374eb716c63db4",
+  "n": 182727,
+  "parameters": 10813,
+  "epochs": [
+    {
+      "epoch": 1,
+      "loss": 0.06248196713619902,
+      "seconds": 39.91491429996677,
+      "sha256": "7b1220078d1ffe8364b386b9d0b9254ece26dd4a4c5e6ea3b2fbad42fcdcafbf"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.007011443556042074,
+      "seconds": 43.35256859997753,
+      "sha256": "bc9ab4f875fc5b8231d89d13b78398f6d6d777c0bf15cc14a0cd9a3354c832b2"
+    },
+    {
+      "epoch": 3,
+      "loss": 0.003908708616764525,
+      "seconds": 43.549377299961634,
+      "sha256": "de431a28e7a081ac2f99a294442fbb23817f8beeaabbf58f53f826238f7a8f15"
+    },
+    {
+      "epoch": 4,
+      "loss": 0.002798676824104075,
+      "seconds": 47.264600900001824,
+      "sha256": "97945b9205b33fd25edaf99dd158d260474072e8c0c5de94dd28a589ddbde883"
+    }
+  ]
+}
