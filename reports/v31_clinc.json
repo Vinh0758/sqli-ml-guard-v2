@@ -1,0 +1,17 @@
+{
+  "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+  "splits": {
+    "train": {
+      "raw": 15000,
+      "kept": 14880
+    },
+    "test": {
+      "raw": 4500,
+      "kept": 4482
+    },
+    "oos_test": {
+      "raw": 1000,
+      "kept": 999
+    }
+  }
+}
