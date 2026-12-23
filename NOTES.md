@@ -35,3 +35,4 @@
 | 2026-12-23 | V23 giảm trọng số khuôn lặp và kiểm tra bất đồng nhãn trong tập tinh chỉnh. | V13 cảnh báo 209/427 mẫu âm SQLIA. Không tự đổi nhãn. V23 chưa cải thiện nhất quán. Giữ V13 làm mốc. Xem reports/v23_method.md. |
 | 2026-12-23 | V24 kiểm tra 209 mẫu âm SQLIA bằng đối chứng ngẫu nhiên và phân tích cú pháp ngoại tuyến. | Không xóa hay đổi nhãn. Chưa thấy lợi ích nhất quán. Giữ V13 làm mốc. Xem reports/v24_method.md. |
 | 2026-12-23 | V25 hiệu chỉnh theo vai trò trường HTTP. Phần train mới sau lọc chỉ còn dương nên dùng riêng cho khảo sát. | Chỉ tìm kiếm đủ hai lớp. Giảm báo nhầm nhưng mất phát hiện. Giữ V13, không thay đổi dịch vụ. Xem reports/v25_method.md. |
+| 2026-12-23 | V26 học cách xử lý bất đồng trên năm điểm. Sau khi xem ECML thử hàng rà soát bổ sung ở ngưỡng 0,9. | Độ tin cậy phụ thuộc nguồn. Giữ V13 làm mốc, không triển khai. Xem reports/v26_method.md. |
