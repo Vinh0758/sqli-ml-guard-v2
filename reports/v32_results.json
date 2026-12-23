@@ -1,0 +1,132 @@
+{
+  "v30": 0.37732572989758784,
+  "v31b": 0.3965802354515882,
+  "sources": {
+    "http": {
+      "sqli": {
+        "n": 73,
+        "priority": 65,
+        "review": 0,
+        "quiet": 8
+      },
+      "normal": {
+        "n": 503,
+        "priority": 16,
+        "review": 10,
+        "quiet": 477
+      }
+    },
+    "ecml": {
+      "sqli": {
+        "n": 292,
+        "priority": 265,
+        "review": 5,
+        "quiet": 22
+      },
+      "normal": {
+        "n": 3165,
+        "priority": 294,
+        "review": 133,
+        "quiet": 2738
+      }
+    },
+    "vyy": {
+      "sqli": {
+        "n": 112,
+        "priority": 111,
+        "review": 0,
+        "quiet": 1
+      },
+      "normal": {
+        "n": 55,
+        "priority": 2,
+        "review": 2,
+        "quiet": 51
+      }
+    },
+    "web19": {
+      "sqli": {
+        "n": 6,
+        "priority": 4,
+        "review": 0,
+        "quiet": 2
+      },
+      "normal": {
+        "n": 0,
+        "priority": 0,
+        "review": 0,
+        "quiet": 0
+      }
+    },
+    "llm19": {
+      "sqli": {
+        "n": 6,
+        "priority": 6,
+        "review": 0,
+        "quiet": 0
+      },
+      "normal": {
+        "n": 69,
+        "priority": 14,
+        "review": 3,
+        "quiet": 52
+      }
+    },
+    "modsec": {
+      "sqli": {
+        "n": 5308,
+        "priority": 5278,
+        "review": 8,
+        "quiet": 22
+      },
+      "normal": {
+        "n": 53,
+        "priority": 4,
+        "review": 1,
+        "quiet": 48
+      }
+    },
+    "micro": {
+      "sqli": {
+        "n": 21,
+        "priority": 17,
+        "review": 0,
+        "quiet": 4
+      },
+      "normal": {
+        "n": 0,
+        "priority": 0,
+        "review": 0,
+        "quiet": 0
+      }
+    },
+    "wamm": {
+      "sqli": {
+        "n": 392,
+        "priority": 321,
+        "review": 7,
+        "quiet": 64
+      },
+      "normal": {
+        "n": 113,
+        "priority": 1,
+        "review": 3,
+        "quiet": 109
+      }
+    }
+  },
+  "clinc": {
+    "test": {
+      "n": 4482,
+      "priority": 24,
+      "review": 13,
+      "quiet": 4445
+    },
+    "oos_test": {
+      "n": 999,
+      "priority": 2,
+      "review": 1,
+      "quiet": 996
+    }
+  }
+}
