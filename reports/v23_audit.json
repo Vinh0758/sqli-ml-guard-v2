@@ -1,0 +1,33 @@
+{
+  "training": {
+    "rows": 182727,
+    "unique": 182671,
+    "conflicts": 0
+  },
+  "subset": {
+    "kaggle": {
+      "rows": 3035,
+      "cells": 2126,
+      "largest": 68,
+      "teacher_disagreements": 13
+    },
+    "rbsqli": {
+      "rows": 24000,
+      "cells": 12862,
+      "largest": 15,
+      "teacher_disagreements": 44
+    },
+    "sqlia": {
+      "rows": 2946,
+      "cells": 2204,
+      "largest": 4,
+      "teacher_disagreements": 209
+    },
+    "viwiki": {
+      "rows": 12000,
+      "cells": 306,
+      "largest": 7050,
+      "teacher_disagreements": 19
+    }
+  }
+}

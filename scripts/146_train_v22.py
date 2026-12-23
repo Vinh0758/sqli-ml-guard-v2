@@ -33,7 +33,7 @@ def objective(logits, labels, margins, weight, distill):
     return (weight*hard).mean()
 
 
-def main():
+def dataset():
     torch.set_num_threads(4)
     path = teacher["v8"]["TRAIN"]
     frame = pd.read_csv(path, keep_default_na=False)
@@ -46,32 +46,42 @@ def main():
         margins = torch.tensor(data["margins"], dtype=torch.float32)
     if not torch.isfinite(margins).all():
         raise ValueError("Invalid teacher scores")
+    return frame, margins
+
+
+def fit(frame, margins, variants, out):
     x = encode(frame.Sentence, LIMIT)
     y = torch.tensor(frame.Label.to_numpy(), dtype=torch.float32)
-    OUT.mkdir(exist_ok=True, parents=True)
+    out.mkdir(exist_ok=True, parents=True)
     report = dict(sources=frame.source.value_counts().to_dict(), epochs=[])
-    for arm in ARMS:
+    for arm, (w, distill) in variants.items():
         torch.manual_seed(42)
         net = selection["load"](3, Hybrid, ROOT / "models/v21").train()
         opt = torch.optim.AdamW(net.parameters(), lr=.0004)
-        w = weights(frame.source) if arm in ("balanced", "both") else torch.ones_like(y)
         for epoch in (1, 2):
             start = time.perf_counter()
             total = 0.
             for idx in torch.randperm(len(y)).split(512):
                 opt.zero_grad(set_to_none=True)
-                loss = objective(net(x[idx]), y[idx], margins[idx], w[idx], arm in ("both", "distill"))
+                loss = objective(net(x[idx]), y[idx], margins[idx], w[idx], distill)
                 loss.backward()
                 torch.nn.utils.clip_grad_norm_(net.parameters(), 1.)
                 opt.step()
                 total += loss.item()*len(idx)
-            file = OUT / f"{arm}_{epoch}.pt"
+            file = out / f"{arm}_{epoch}.pt"
             torch.save(net.state_dict(), file)
             row = dict(arm=arm, epoch=epoch, loss=total/len(y), seconds=time.perf_counter()-start,
                        sha256=hashlib.sha256(file.read_bytes()).hexdigest())
             print(row, flush=True)
             report["epochs"].append(row)
-    (ROOT / "reports/v22_training.json").write_text(json.dumps(report, indent=2)+"\n")
+    (ROOT / f"reports/{out.name}_training.json").write_text(json.dumps(report, indent=2)+"\n")
+
+
+def main():
+    frame, margins = dataset()
+    variants = {arm: (weights(frame.source) if arm in ("balanced", "both") else torch.ones(len(frame)),
+                      arm in ("both", "distill")) for arm in ARMS}
+    fit(frame, margins, variants, OUT)
 
 
 if __name__ == "__main__":

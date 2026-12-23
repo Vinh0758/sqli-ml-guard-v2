@@ -1,0 +1,26 @@
+{
+  "kaggle": {
+    "n": 3035,
+    "label_positive": 639,
+    "teacher_only": 13,
+    "label_only": 0
+  },
+  "rbsqli": {
+    "n": 24000,
+    "label_positive": 12000,
+    "teacher_only": 44,
+    "label_only": 0
+  },
+  "sqlia": {
+    "n": 2946,
+    "label_positive": 2519,
+    "teacher_only": 209,
+    "label_only": 0
+  },
+  "viwiki": {
+    "n": 12000,
+    "label_positive": 0,
+    "teacher_only": 19,
+    "label_only": 0
+  }
+}

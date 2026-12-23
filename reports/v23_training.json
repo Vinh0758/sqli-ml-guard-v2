@@ -1,0 +1,52 @@
+{
+  "sources": {
+    "rbsqli": 24000,
+    "viwiki": 12000,
+    "kaggle": 3035,
+    "sqlia": 2946
+  },
+  "epochs": [
+    {
+      "arm": "mild",
+      "epoch": 1,
+      "loss": 0.8788507298827356,
+      "seconds": 14.226863000076264,
+      "sha256": "ce22c83ee442636752cdce792ea97ab64a077716e8b037ff5e91f2fc78a23354"
+    },
+    {
+      "arm": "mild",
+      "epoch": 2,
+      "loss": 0.7545873664298396,
+      "seconds": 15.245101400068961,
+      "sha256": "179a299ab4961344b82f26f4fdb30a7073d01bc350b166e48c1d1c92f981a495"
+    },
+    {
+      "arm": "sqrt",
+      "epoch": 1,
+      "loss": 0.8861922489217009,
+      "seconds": 17.566761299967766,
+      "sha256": "6f4efe2484da8a2a1a87d6f14a3b9a12ddf5497ac1e999ae99ff556663f09cce"
+    },
+    {
+      "arm": "sqrt",
+      "epoch": 2,
+      "loss": 0.7583599949853632,
+      "seconds": 19.193250800017267,
+      "sha256": "d1d16172832b2e49881264e27f5446f8a05ab242f6f1745f43609c8d93eca6f7"
+    },
+    {
+      "arm": "equal",
+      "epoch": 1,
+      "loss": 0.9004150564783409,
+      "seconds": 17.72915839997586,
+      "sha256": "bc8d300e53515cbec1e0fa9098b8a4f44750533ef2e22090f88fd3e45054e1e3"
+    },
+    {
+      "arm": "equal",
+      "epoch": 2,
+      "loss": 0.7620269457480255,
+      "seconds": 18.139991899952292,
+      "sha256": "c2ae19a589a50509aede5d1d25f11dc2fd0034b40cfba43ad515485b8fcb9c2f"
+    }
+  ]
+}
