@@ -31,8 +31,8 @@ def clean(series, seen):
     return len(unique), {k: t for k, t in unique.items() if not seen(k)}
 
 
-def datasets():
-    extra, used, _, previous, _ = micro["screening"]()
+def datasets(screened=None):
+    extra, used, _, previous, _ = micro["screening"]() if screened is None else screened
     extra.update(group_key(t) for fields, _ in previous for t in fields)
     prior = micro["prior"]
     with closing(sqlite3.connect(prior["DB"].as_uri()+"?mode=ro", uri=True)) as db:
