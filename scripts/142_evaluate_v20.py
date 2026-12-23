@@ -30,7 +30,7 @@ def sources():
     yield "micro", micro["screening"]()[3]
 
 
-def benchmark(rows, model, rule, bundle, mono):
+def benchmark(rows, model, rule, bundle, mono, hybrid=None):
     # Exclude file loading and HTTP transport. Include encoding and field aggregation.
     def old(texts):
         return prep["sel"]["original"](texts, np.array([0]), bundle, mono)[0]
@@ -42,19 +42,26 @@ def benchmark(rows, model, rule, bundle, mono):
     paths += [ROOT / f"models/v8/expanded_{seed}.pt" for seed in (42, 43, 44)]
     checkpoint = selection["training"]["OUT"] / f'epoch{rule["epoch"]}.pt'
     methods = {"v13": old, "v20": new}
+    sizes = dict(v13=sum(p.stat().st_size for p in paths), v20=checkpoint.stat().st_size)
+    if hybrid is not None:
+        net, config, limit, file = hybrid
+        methods["v21"] = lambda texts: float(score(net, texts, limit).max()) >= config["cutoff"]
+        sizes["v21"] = file.stat().st_size
     latencies = {key: [] for key in methods}
     order = np.random.default_rng(42).permutation(len(rows))
     for i in order[:20]:
         for fn in methods.values():
             fn(rows[i][0])
     for j, i in enumerate(order):
-        for key in list(methods)[::1 if j % 2 == 0 else -1]:
+        keys = list(methods)
+        offset = j % len(keys)
+        for key in keys[offset:] + keys[:offset]:
             start = time.perf_counter_ns()
             methods[key](rows[i][0])
             latencies[key].append((time.perf_counter_ns()-start)/1e6)
     result = dict(n=len(rows), threads=torch.get_num_threads(), torch=str(torch.__version__))
     for key, times in latencies.items():
-        size = checkpoint.stat().st_size if key == "v20" else sum(p.stat().st_size for p in paths)
+        size = sizes[key]
         result[key] = dict(bytes=size, median_ms=float(np.median(times)),
                            p95_ms=float(np.percentile(times, 95)), requests_per_second=1000/float(np.mean(times)))
     return result

@@ -6,12 +6,12 @@ from torch import nn
 LIMIT = 128
 
 
-def encode(texts):
-    x = np.zeros((len(texts), LIMIT), dtype=np.int64)
+def encode(texts, limit=LIMIT):
+    x = np.zeros((len(texts), limit), dtype=np.int64)
     for i, text in enumerate(texts):
         b = text.encode("utf8")
-        if len(b) > LIMIT:
-            b = b[:LIMIT//2] + b[-LIMIT//2:]
+        if len(b) > limit:
+            b = b[:limit//2] + b[-limit//2:]
         x[i, :len(b)] = np.frombuffer(b, dtype=np.uint8).astype(np.int64) + 1
     return torch.from_numpy(x)
 
@@ -38,6 +38,6 @@ class TinyTransformer(nn.Module):
 
 
 @torch.inference_mode()
-def score(model, texts):
+def score(model, texts, limit=LIMIT):
     model.eval()
-    return torch.cat([model(encode(texts[i:i+512])) for i in range(0, len(texts), 512)]).numpy()
+    return torch.cat([model(encode(texts[i:i+512], limit)) for i in range(0, len(texts), 512)]).numpy()
