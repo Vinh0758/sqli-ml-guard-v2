@@ -1,0 +1,110 @@
+{
+  "inventory": {
+    "exact": {
+      "rows": 182727,
+      "groups": 182727,
+      "largest": 1,
+      "repeated_rows": 0,
+      "mixed_groups": 0,
+      "mixed_rows": 0
+    },
+    "normalized": {
+      "rows": 182727,
+      "groups": 182727,
+      "largest": 1,
+      "repeated_rows": 0,
+      "mixed_groups": 0,
+      "mixed_rows": 0
+    },
+    "group_key": {
+      "rows": 182727,
+      "groups": 182671,
+      "largest": 8,
+      "repeated_rows": 56,
+      "mixed_groups": 0,
+      "mixed_rows": 0
+    },
+    "dev": {
+      "rows": 495,
+      "groups": 337,
+      "largest": 35,
+      "repeated_rows": 158,
+      "mixed_groups": 2,
+      "mixed_rows": 22
+    }
+  },
+  "selected": "0.25",
+  "trials": {
+    "0.0": {
+      "threshold": 0.35504406429072044,
+      "tp": [
+        113,
+        115,
+        115
+      ],
+      "fp": [
+        6,
+        5,
+        6
+      ],
+      "unstable": 11
+    },
+    "0.25": {
+      "threshold": 0.34620686414897217,
+      "tp": [
+        114,
+        115,
+        115
+      ],
+      "fp": [
+        5,
+        6,
+        6
+      ],
+      "unstable": 9
+    },
+    "0.5": {
+      "threshold": 0.34782258801315946,
+      "tp": [
+        114,
+        115,
+        114
+      ],
+      "fp": [
+        4,
+        6,
+        6
+      ],
+      "unstable": 9
+    },
+    "0.75": {
+      "threshold": 0.3519937842444579,
+      "tp": [
+        114,
+        114,
+        114
+      ],
+      "fp": [
+        4,
+        6,
+        6
+      ],
+      "unstable": 10
+    },
+    "1.0": {
+      "threshold": 0.35289353874436513,
+      "tp": [
+        114,
+        115,
+        114
+      ],
+      "fp": [
+        3,
+        6,
+        6
+      ],
+      "unstable": 9
+    }
+  },
+  "sha256": "725e1e95b7a5c9074923fe7119e17debc1dc7a7fa071b36d43907158790ead26"
+}

@@ -1,0 +1,188 @@
+{
+  "sources": {
+    "http": {
+      "0": {
+        "n": 503,
+        "v34": 21,
+        "v35": 22,
+        "added": 3,
+        "removed": 2
+      },
+      "1": {
+        "n": 73,
+        "v34": 64,
+        "v35": 64,
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "ecml": {
+      "0": {
+        "n": 3165,
+        "v34": 388,
+        "v35": 397,
+        "added": 21,
+        "removed": 12
+      },
+      "1": {
+        "n": 292,
+        "v34": 269,
+        "v35": 269,
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "vyy": {
+      "0": {
+        "n": 55,
+        "v34": 2,
+        "v35": 2,
+        "added": 0,
+        "removed": 0
+      },
+      "1": {
+        "n": 112,
+        "v34": 111,
+        "v35": 111,
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "web19": {
+      "0": {
+        "n": 0,
+        "v34": 0,
+        "v35": 0,
+        "added": 0,
+        "removed": 0
+      },
+      "1": {
+        "n": 6,
+        "v34": 4,
+        "v35": 4,
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "llm19": {
+      "0": {
+        "n": 69,
+        "v34": 16,
+        "v35": 17,
+        "added": 1,
+        "removed": 0
+      },
+      "1": {
+        "n": 6,
+        "v34": 6,
+        "v35": 6,
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "modsec": {
+      "0": {
+        "n": 53,
+        "v34": 5,
+        "v35": 5,
+        "added": 0,
+        "removed": 0
+      },
+      "1": {
+        "n": 5308,
+        "v34": 5288,
+        "v35": 5288,
+        "added": 0,
+        "removed": 0
+      }
+    },
+    "micro": {
+      "0": {
+        "n": 0,
+        "v34": 0,
+        "v35": 0,
+        "added": 0,
+        "removed": 0
+      },
+      "1": {
+        "n": 21,
+        "v34": 16,
+        "v35": 15,
+        "added": 0,
+        "removed": 1
+      }
+    },
+    "wamm": {
+      "0": {
+        "n": 113,
+        "v34": 4,
+        "v35": 4,
+        "added": 0,
+        "removed": 0
+      },
+      "1": {
+        "n": 392,
+        "v34": 324,
+        "v35": 324,
+        "added": 0,
+        "removed": 0
+      }
+    }
+  },
+  "new": {
+    "mwad": {
+      "sha256": "cdcaa60587a707b16023471d500c99dd2efb82e4ccfa69ad7ae36e844809a743",
+      "eligible": 1000,
+      "filters": {
+        "empty_or_outside_limits": 310,
+        "prior_overlap": 578,
+        "repeats": 48,
+        "conflicting_groups": 0
+      },
+      "kept": 64,
+      "codes": {
+        "0": {
+          "n": 63,
+          "v34": 3,
+          "v35": 4,
+          "added": 1,
+          "removed": 0
+        },
+        "1": {
+          "n": 1,
+          "v34": 1,
+          "v35": 1,
+          "added": 0,
+          "removed": 0
+        }
+      }
+    },
+    "aiwaf": {
+      "sha256": "3746c9d269042474fa75bf466480b9b91ea813ce34344ba4e1a7b81d595f11f0",
+      "eligible": 10000,
+      "filters": {
+        "empty_or_outside_limits": 7998,
+        "prior_overlap": 1764,
+        "repeats": 12,
+        "conflicting_groups": 0
+      },
+      "kept": 226,
+      "codes": {
+        "0": {
+          "n": 226,
+          "v34": 26,
+          "v35": 26,
+          "added": 0,
+          "removed": 0
+        },
+        "1": {
+          "n": 0,
+          "v34": 0,
+          "v35": 0,
+          "added": 0,
+          "removed": 0
+        }
+      }
+    }
+  }
+}
