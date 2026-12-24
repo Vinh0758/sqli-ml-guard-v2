@@ -47,3 +47,4 @@
 | 2026-12-24 | V35 kiểm tra nhãn, cân bằng nhóm và khảo sát MWAD, AIWAF. | Không thay mô hình vì báo nhầm tăng trên HTTP và ECML. Xem reports/v35_method.md. |
 | 2026-12-24 | V36 bổ sung 203 nhóm OJS, giữ 87 nhóm để kiểm tra. | Giảm báo nhầm OJS, AIWAF, HTTP và ECML nhưng mất phát hiện trên HTTP và WAMM. Xem reports/v36_method.md. |
 | 2026-12-24 | V37 so sánh 15 phiên bản trên 8 nguồn và đo 2.160 quyết định. | Đề xuất V31 cho kiểm định cuối, đối chiếu V31b. Chưa mở frozen. Xem reports/v37_method.md. |
+| 2026-12-24 | V38 tăng tốc V31 và V31b khoảng 3 lần, khớp điểm trên 10.545 yêu cầu và 449 chuỗi SQL riêng. | Thử nghiệm ngoại tuyến. Xem reports/v38_method.md. |

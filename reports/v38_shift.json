@@ -1,0 +1,52 @@
+{
+  "filters": {
+    "raw": 450,
+    "statement_prefix": 448,
+    "repeat": 1
+  },
+  "kept": 449,
+  "by_family": {
+    "boolean": {
+      "v31": {
+        "n": 150,
+        "max_abs_diff": 0.0,
+        "changed": 0,
+        "alerts": 135
+      },
+      "v31b": {
+        "n": 150,
+        "max_abs_diff": 0.0,
+        "changed": 0,
+        "alerts": 141
+      }
+    },
+    "error": {
+      "v31": {
+        "n": 150,
+        "max_abs_diff": 0.0,
+        "changed": 0,
+        "alerts": 141
+      },
+      "v31b": {
+        "n": 150,
+        "max_abs_diff": 0.0,
+        "changed": 0,
+        "alerts": 146
+      }
+    },
+    "union": {
+      "v31": {
+        "n": 149,
+        "max_abs_diff": 0.0,
+        "changed": 0,
+        "alerts": 140
+      },
+      "v31b": {
+        "n": 149,
+        "max_abs_diff": 0.0,
+        "changed": 0,
+        "alerts": 145
+      }
+    }
+  }
+}
