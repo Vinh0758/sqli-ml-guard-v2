@@ -49,3 +49,4 @@
 | 2026-12-24 | V37 so sánh 15 phiên bản trên 8 nguồn và đo 2.160 quyết định. | Đề xuất V31 cho kiểm định cuối, đối chiếu V31b. Chưa mở frozen. Xem reports/v37_method.md. |
 | 2026-12-24 | V38 tăng tốc V31 và V31b khoảng 3 lần, khớp điểm trên 10.545 yêu cầu và 449 chuỗi SQL riêng. | Thử nghiệm ngoại tuyến. Xem reports/v38_method.md. |
 | 2026-12-24 | V39 đo hai mô hình đồng thời trên 576 yêu cầu HTTP, trung vị 127,4 yêu cầu/giây ở 8 luồng gửi. | Không đổi quyết định. Thử nghiệm ngoại tuyến, xem reports/v39_method.md. |
+| 2026-12-24 | V40 đối chiếu 153 cặp tập, bootstrap ghép cặp 5.000 lượt cho V31 và V31b. | 376 khóa kaggle_val đã dùng trong V13. Giữ riêng frozen. Xem reports/v40_method.md. |
