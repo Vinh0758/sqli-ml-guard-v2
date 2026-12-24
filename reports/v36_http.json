@@ -1,0 +1,39 @@
+{
+  "mwad": {
+    "sha256": "cdcaa60587a707b16023471d500c99dd2efb82e4ccfa69ad7ae36e844809a743",
+    "eligible": 1000,
+    "filters": {
+      "empty_or_outside_limits": 310,
+      "prior_overlap": 578,
+      "repeats": 48,
+      "conflicting_groups": 0
+    },
+    "kept": 64
+  },
+  "aiwaf": {
+    "sha256": "3746c9d269042474fa75bf466480b9b91ea813ce34344ba4e1a7b81d595f11f0",
+    "eligible": 10000,
+    "filters": {
+      "empty_or_outside_limits": 7998,
+      "prior_overlap": 1764,
+      "repeats": 12,
+      "conflicting_groups": 0
+    },
+    "kept": 226
+  },
+  "ojs": {
+    "sha256": "f5912807a40cd7cdb301b284f1e8a670c93257e8d6773d5bd9cdbcb86c30b39f",
+    "raw": 11032,
+    "eligible": 6500,
+    "filters": {
+      "empty_or_outside_limits": 4153,
+      "prior_overlap": 1741,
+      "repeats": 316,
+      "conflicting_groups": 0
+    },
+    "kept": 290,
+    "components": 290,
+    "train": 203,
+    "test": 87
+  }
+}

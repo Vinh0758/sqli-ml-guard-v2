@@ -45,3 +45,4 @@
 | 2026-12-24 | V33 bổ sung bốn tỷ lệ ký tự, phân tích nhóm lỗi chung và lọc Zenodo 17538452. | Không triển khai vì tăng báo nhầm ECML, xem reports/v33_method.md. |
 | 2026-12-24 | V34 thử năm cấu hình giới hạn độ sâu trên ba cách chia nhóm. | Giảm báo nhầm HTTP và ECML, mất bốn phát hiện WAMM so với V30. Xem reports/v34_method.md. |
 | 2026-12-24 | V35 kiểm tra nhãn, cân bằng nhóm và khảo sát MWAD, AIWAF. | Không thay mô hình vì báo nhầm tăng trên HTTP và ECML. Xem reports/v35_method.md. |
+| 2026-12-24 | V36 bổ sung 203 nhóm OJS, giữ 87 nhóm để kiểm tra. | Giảm báo nhầm OJS, AIWAF, HTTP và ECML nhưng mất phát hiện trên HTTP và WAMM. Xem reports/v36_method.md. |

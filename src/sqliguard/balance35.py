@@ -27,16 +27,29 @@ def weights(groups, y, power):
     return result
 
 
-def fit(x, y, groups, splits, power):
+def fit(x, y, groups, splits, power, *, normal=None, normal_weight=1.):
     model = ExtraTreesClassifier(n_estimators=256, random_state=42, max_depth=6, min_samples_leaf=5)
+    if normal is not None and (normal.ndim != 2 or normal.shape[1] != x.shape[1]
+                               or not len(normal) or not np.isfinite(normal).all()
+                               or not 0 < normal_weight <= 1):
+        raise ValueError("Invalid supplemental data")
+
+    def learn(mask):
+        features, labels = x[mask], y[mask]
+        w = weights(groups[mask], labels, power)
+        if normal is not None:
+            features = np.vstack([features, normal])
+            labels = np.r_[labels, np.zeros(len(normal), dtype=int)]
+            w = np.r_[w, np.full(len(normal), normal_weight)]
+        model.fit(features, labels, sample_weight=w)
+
     oof = np.zeros((len(splits), len(y)))
     for scores, split in zip(oof, splits):
         for i in range(5):
             val = split == i
             if np.intersect1d(groups[val], groups[~val]).size:
                 raise ValueError("Group leakage")
-            w = weights(groups[~val], y[~val], power)
-            model.fit(x[~val], y[~val], sample_weight=w)
+            learn(~val)
             scores[val] = model.predict_proba(x[val])[:, 1]
-    model.fit(x, y, sample_weight=weights(groups, y, power))
+    learn(np.ones(len(y), dtype=bool))
     return model, operating_point(oof, model.predict_proba(x)[:, 1], y)

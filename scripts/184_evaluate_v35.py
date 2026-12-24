@@ -30,7 +30,7 @@ def compare(x, y, models):
     return out
 
 
-def surveys():
+def surveys(after=None):
     extra = old["prior_keys"](RAW)
     prior = old["prior"]
     digest = lambda t: prior["digest"](group_key(t)).hex()
@@ -57,6 +57,8 @@ def surveys():
             rows, counts = old["url"]["collect"](frame, seen)
             extra.update(digest(t) for u in frame.url for t in old["url"]["values"](u))
             yield name, rows, dict(sha256=sha, eligible=len(frame), filters=counts, kept=len(rows))
+        if after is not None:
+            yield from after(seen)
 
 
 @threadpool_limits.wrap(limits=2)
