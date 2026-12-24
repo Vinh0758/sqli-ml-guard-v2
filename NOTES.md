@@ -43,3 +43,4 @@
 | 2026-12-23 | V31 và V31b bổ sung CLINC150. V31b giữ 65 phát hiện HTTP, giảm báo nhầm từ 26 xuống 16. | Giảm phát hiện trên ECML, WAMM và ModSecurity. Xem reports/v31_method.md. |
 | 2026-12-23 | V32 phân hai mức từ V30 và V31b. | Gộp hai mức trùng V30 trên tám khảo sát. Chưa có nguồn HTTP độc lập mới phù hợp. Xem reports/v32_method.md. |
 | 2026-12-24 | V33 bổ sung bốn tỷ lệ ký tự, phân tích nhóm lỗi chung và lọc Zenodo 17538452. | Không triển khai vì tăng báo nhầm ECML, xem reports/v33_method.md. |
+| 2026-12-24 | V34 thử năm cấu hình giới hạn độ sâu trên ba cách chia nhóm. | Giảm báo nhầm HTTP và ECML, mất bốn phát hiện WAMM so với V30. Xem reports/v34_method.md. |
