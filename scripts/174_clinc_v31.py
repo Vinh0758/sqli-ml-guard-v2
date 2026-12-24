@@ -33,15 +33,7 @@ def screen(data, seen):
     return result
 
 
-@threadpool_limits.wrap(limits=2)
-def main():
-    torch.set_num_threads(2)
-    raw = ROOT / "data/raw"
-    path = raw / "clinc150.json"
-    sha = hashlib.sha256(path.read_bytes()).hexdigest()
-    if sha != "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0":
-        raise ValueError("Unexpected CLINC file")
-    data = json.loads(path.read_text(encoding="utf-8"))
+def prior_keys(raw):
     index = v["prev"]["bench"]["prep"]["survey"]["ecml"]["index"]["INDEX"]
     extra = set(index.read_text().splitlines()) | set((v["OUT"] / "prior.txt").read_text().splitlines())
     with ZipFile(raw / "visfd.zip") as archive:
@@ -51,6 +43,19 @@ def main():
                    pd.read_json(raw / "khoraiss.jsonl", lines=True).payload,
                    pd.read_csv(v["v29"]["v18"]["v"]["ev"]["v8"]["TRAIN"], keep_default_na=False).Sentence):
         extra.update(prior["digest"](group_key(t)).hex() for t in series)
+    return extra
+
+
+@threadpool_limits.wrap(limits=2)
+def main():
+    torch.set_num_threads(2)
+    raw = ROOT / "data/raw"
+    path = raw / "clinc150.json"
+    sha = hashlib.sha256(path.read_bytes()).hexdigest()
+    if sha != "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0":
+        raise ValueError("Unexpected CLINC file")
+    data = json.loads(path.read_text(encoding="utf-8"))
+    extra = prior_keys(raw)
     with closing(sqlite3.connect(prior["DB"].as_uri()+"?mode=ro", uri=True)) as db:
         def seen(k):
             d = prior["digest"](k)

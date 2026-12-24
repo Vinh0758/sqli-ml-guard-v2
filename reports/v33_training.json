@@ -1,0 +1,26 @@
+{
+  "selected": "composition",
+  "trials": {
+    "control": {
+      "threshold": 0.37732572989758784,
+      "tp": 113,
+      "fp": 6
+    },
+    "composition": {
+      "threshold": 0.49032205024084163,
+      "tp": 121,
+      "fp": 6
+    },
+    "runs": {
+      "threshold": 0.6955175171084944,
+      "tp": 105,
+      "fp": 6
+    },
+    "all": {
+      "threshold": 0.7010418206579788,
+      "tp": 107,
+      "fp": 6
+    }
+  },
+  "sha256": "ec1a1830f1d5726033c0a9d78a2c58f97a8d2086ef815dcd122ea30e522b99df"
+}

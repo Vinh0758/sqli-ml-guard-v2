@@ -1,0 +1,12 @@
+{
+  "sha256": "526d41078e942f391f44780b7bc7e9ca0ccaf7c89578c76a259882224355e0c4",
+  "raw": 20008,
+  "labeled": 74,
+  "missing": 0,
+  "filters": {
+    "empty_or_outside_limits": 61,
+    "prior_overlap": 13,
+    "conflicting_groups": 0
+  },
+  "kept": 0
+}

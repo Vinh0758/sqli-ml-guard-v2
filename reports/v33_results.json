@@ -1,0 +1,90 @@
+{
+  "http": {
+    "tp": 68,
+    "fp": 36,
+    "gained": 3,
+    "lost": 0,
+    "recurring": 6,
+    "groups": 3,
+    "largest": 3,
+    "recovered": 2,
+    "recovered_groups": 1
+  },
+  "ecml": {
+    "tp": 272,
+    "fp": 970,
+    "gained": 7,
+    "lost": 5,
+    "recurring": 19,
+    "groups": 16,
+    "largest": 3,
+    "recovered": 5,
+    "recovered_groups": 5
+  },
+  "vyy": {
+    "tp": 112,
+    "fp": 5,
+    "gained": 1,
+    "lost": 0,
+    "recurring": 0,
+    "groups": 0,
+    "largest": 0,
+    "recovered": 0,
+    "recovered_groups": 0
+  },
+  "web19": {
+    "tp": 5,
+    "fp": 0,
+    "gained": 1,
+    "lost": 0,
+    "recurring": 2,
+    "groups": 2,
+    "largest": 1,
+    "recovered": 1,
+    "recovered_groups": 1
+  },
+  "llm19": {
+    "tp": 6,
+    "fp": 20,
+    "gained": 0,
+    "lost": 0,
+    "recurring": 0,
+    "groups": 0,
+    "largest": 0,
+    "recovered": 0,
+    "recovered_groups": 0
+  },
+  "modsec": {
+    "tp": 5208,
+    "fp": 4,
+    "gained": 1,
+    "lost": 79,
+    "recurring": 0,
+    "groups": 0,
+    "largest": 0,
+    "recovered": 0,
+    "recovered_groups": 0
+  },
+  "micro": {
+    "tp": 19,
+    "fp": 0,
+    "gained": 2,
+    "lost": 0,
+    "recurring": 4,
+    "groups": 4,
+    "largest": 1,
+    "recovered": 2,
+    "recovered_groups": 2
+  },
+  "wamm": {
+    "tp": 322,
+    "fp": 2,
+    "gained": 4,
+    "lost": 10,
+    "recurring": 50,
+    "groups": 23,
+    "largest": 28,
+    "recovered": 0,
+    "recovered_groups": 0
+  }
+}
