@@ -1,0 +1,9 @@
+type,kaggle,rbsqli,sqlia,viwiki,total
+benign,2396,74487,427,25000,102310
+time_based,36,17179,282,0,17497
+union_based,210,13055,1874,0,15139
+error_based,40,1391,101,0,1532
+stacked,11,22882,0,0,22893
+boolean,257,6789,230,0,7276
+comment_bypass,31,0,13,0,44
+other_sqli,54,15963,19,0,16036

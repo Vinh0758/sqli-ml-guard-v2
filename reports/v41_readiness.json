@@ -1,0 +1,13 @@
+{
+  "f4_rows": 300,
+  "f4_sha256": "13e76a9f4a7732e28a79ed6d20c47009ee9159fbc51ce02eb81b8ff612081fbb",
+  "f4_vs_base": 0,
+  "f4_review_required": 30,
+  "http_index_sha256": "768578e318a834c006fdbdbc35e470c6d5c12de615a728bdd6776e2f95479125",
+  "http_references": 160,
+  "gold_candidates": 240,
+  "family_entries": 0,
+  "gold_vs_base": 0,
+  "frozen_scored": false,
+  "status": "incomplete"
+}
