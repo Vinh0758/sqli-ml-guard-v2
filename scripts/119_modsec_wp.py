@@ -61,7 +61,10 @@ def collect(records):
 
 
 def screened():
-    counts, groups = collect(rows(ROOT / "data/raw/modsec_wp.xlsx"))
+    workbook = ROOT / "Tai_lieu/Excel/modsec_wp.xlsx"
+    if not workbook.exists():
+        workbook = ROOT / "data/raw/modsec_wp.xlsx"
+    counts, groups = collect(rows(workbook))
     print(counts, len(groups), flush=True)
     if (counts["rows"], counts["sqli"], counts["normal"]) != (108883, 69631, 12597):
         raise ValueError("Incomplete sheet")

@@ -1,6 +1,6 @@
 # V41 – Kiểm kê dữ liệu và rà nhãn
 
-Chạy `.venv\Scripts\python.exe scripts/197_readiness_v41.py` từ gốc dự án với dữ liệu cục bộ. Để tạo lại [báo cáo Word](Bao_cao_SQLi_Guard_V1_V40.docx), chạy `python scripts/198_report_v41.py` trong môi trường có python-docx.
+Chạy `.venv\Scripts\python.exe scripts/197_readiness_v41.py` từ gốc dự án với dữ liệu cục bộ. Để tạo lại [báo cáo Word](../Tai_lieu/Word/Bao_cao_SQLi_Guard_V1_V40.docx), chạy `python scripts/198_report_v41.py` trong môi trường có python-docx.
 
 [Bảng bao phủ](v41_coverage.csv) đếm nhãn hiện có của V7. [Biên bản](v41_readiness.json) ghi mã băm, số nhóm giao nhau với tập nền và số phiếu có nhãn SQLi. Mã băm HTTP chỉ xác minh chỉ mục. Chưa chấm tập kiểm định cuối.
 

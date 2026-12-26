@@ -23,7 +23,7 @@ Trên 10.545 yêu cầu từ tám khảo sát V37, MWAD, AIWAF và phần OJS gi
 
 ## Nguồn mới ngoài miền HTTP
 
-[Zenodo 17316990](https://zenodo.org/records/17316990) cung cấp ba bảng tính. Lưu dataset_boolean-based queries.xlsx, dataset_error-based queries.xlsx và dataset_union-based queries.xlsx lần lượt thành data/raw/v38_boolean.xlsx, data/raw/v38_error.xlsx và data/raw/v38_union.xlsx. Chạy scripts/192_shift_v38.py. Chỉ đọc cột Queries từ các tệp đã kiểm tra SHA-256, không thực thi câu lệnh. Đối chiếu group_key với chỉ mục cũ, MWAD, AIWAF normal và OJS. Loại một lần lặp, còn 449 khóa. Có 448/450 chuỗi ban đầu bắt đầu bằng từ khóa mở đầu câu lệnh SQL. Nguồn này thiếu mẫu âm và khác đầu vào HTTP thực tế. Chưa xác minh độc lập từng nhãn hoặc các biến thể gần nhau.
+[Zenodo 17316990](https://zenodo.org/records/17316990) cung cấp ba bảng tính. Lưu dataset_boolean-based queries.xlsx, dataset_error-based queries.xlsx và dataset_union-based queries.xlsx lần lượt thành Tai_lieu/Excel/v38_boolean.xlsx, Tai_lieu/Excel/v38_error.xlsx và Tai_lieu/Excel/v38_union.xlsx. Chạy scripts/192_shift_v38.py. Chỉ đọc cột Queries từ các tệp đã kiểm tra SHA-256, không thực thi câu lệnh. Đối chiếu group_key với chỉ mục cũ, MWAD, AIWAF normal và OJS. Loại một lần lặp, còn 449 khóa. Có 448/450 chuỗi ban đầu bắt đầu bằng từ khóa mở đầu câu lệnh SQL. Nguồn này thiếu mẫu âm và khác đầu vào HTTP thực tế. Chưa xác minh độc lập từng nhãn hoặc các biến thể gần nhau.
 
 | Nhóm theo tác giả | Số khóa | V31 cảnh báo | V31b cảnh báo |
 |---|---:|---:|---:|

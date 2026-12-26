@@ -22,7 +22,7 @@ V10 lấy trung bình ba lần chạy. V11 kết hợp cả ba CNN. Xem v11_eval
 
 ## Nguồn mới
 
-[ModSec-WP / LightIDS, Zenodo 21872151](https://zenodo.org/records/21872151), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lưu combined_final_dataset_augmented.xlsx thành data/raw/modsec_wp.xlsx. Script 119 xác minh MD5. Chỉ đọc phương thức, URL và nhãn. Không phát lại yêu cầu. Không đưa dữ liệu thô lên GitHub.
+[ModSec-WP / LightIDS, Zenodo 21872151](https://zenodo.org/records/21872151), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Lưu combined_final_dataset_augmented.xlsx thành Tai_lieu/Excel/modsec_wp.xlsx. Script 119 xác minh MD5. Chỉ đọc phương thức, URL và nhãn. Không phát lại yêu cầu. Không đưa dữ liệu thô lên GitHub.
 
 Trong 108.883 dòng có 69.019 GET nhãn SQLi và 6.162 GET nhãn normal chứa giá trị truy vấn hợp lệ. Gom theo danh sách giá trị đã chuẩn hóa và sắp xếp còn 6.005 nhóm. Bỏ 1 nhóm mâu thuẫn và 643 nhóm có giá trị trùng chỉ mục cũ hoặc tập bổ sung. Giữ đại diện đầu tiên của 5.361 nhóm cho khảo sát sau khi khóa V11. Nhãn cấp giao dịch có thể phản ánh thành phần ngoài query. Chỉ có 53 nhóm âm thuộc 31 khuôn. Chưa rà tay đủ, chưa dùng để huấn luyện hay chỉnh ngưỡng. Không coi là kiểm thử cuối.
 

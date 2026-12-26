@@ -22,6 +22,8 @@ PostgreSQL chạy ở cổng 5433 (cổng 5432 thường bị Windows chặn). p
 
 ## Cấu trúc
 
+- [Tài liệu đồ án](Tai_lieu/README.md) gồm báo cáo Word, slide PowerPoint và hướng dẫn thuyết trình.
+
 - `src/sqliguard/`: lõi (chuẩn hóa, mô hình, cấu hình)
 - `app/`: API lab và middleware; `web/`: giao diện; `extension/`: tiện ích Chrome
 - `data/`: raw, interim, processed, frozen (không đưa lên Git)
@@ -225,7 +227,7 @@ ghi lại hoặc chính sách tự dọn dữ liệu. Không dùng mật khẩu 
 
 ## Bước 65 — Đánh giá mở rộng V1
 
-Xem [phụ lục Word](reports/Phu_luc_danh_gia_mo_rong_V1.docx) và
+Xem [phụ lục Word](Tai_lieu/Word/Phu_luc_danh_gia_mo_rong_V1.docx) và
 [kết quả theo nguồn](reports/expanded_v1.json). Không dùng các nguồn đã khảo sát
 để thay thế frozen. Không huấn luyện lại hoặc chọn lại ngưỡng ở bước này.
 
@@ -248,7 +250,7 @@ Wikipedia tiếng Việt giả định là truy vấn tìm kiếm hợp lệ. So
 469.523 mẫu cho mỗi phiên bản, không cộng số lượt dự đoán thành số mẫu.
 
 - [Số liệu V1](reports/comparison_v1.json) và [số liệu V2](reports/comparison_v2.json)
-- [Phụ lục kết quả V1 và V2](reports/So_sanh_SQLi_Guard_V1_V2.docx)
+- [Phụ lục kết quả V1 và V2](Tai_lieu/Word/So_sanh_SQLi_Guard_V1_V2.docx)
 - [Thống kê phân tách](reports/v2_split.json) và [lịch sử huấn luyện](reports/v2_training.json)
 
 Không dùng nguồn khảo sát làm frozen. Không tự đổi trọng số của dịch vụ đang chạy.

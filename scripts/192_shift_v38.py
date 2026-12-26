@@ -26,7 +26,9 @@ HASHES = dict(boolean="2d59293d0c4aff3b45b4be17f8233282c28eefcdf4e0236e29ffed354
 
 
 def queries(name):
-    path = RAW / f"v38_{name}.xlsx"
+    path = ROOT / "Tai_lieu/Excel" / f"v38_{name}.xlsx"
+    if not path.exists():
+        path = RAW / f"v38_{name}.xlsx"
     if hashlib.sha256(path.read_bytes()).hexdigest() != HASHES[name]:
         raise ValueError("Workbook changed")
     with ZipFile(path) as z:

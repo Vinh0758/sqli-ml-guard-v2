@@ -180,4 +180,6 @@ table([["Hạng mục", "Bằng chứng và phần còn thiếu"],
 h("Điều kiện để kết luận")
 p("Giữ V31 làm ứng viên chính và V31b làm đối chứng. Sau khi rà nhãn và kiểm tra trùng nhóm, cần khóa mô hình, ngưỡng và dữ liệu trước khi chấm một lần theo quy trình. Ghi lại ngày, mã băm và kết quả tổng hợp.")
 source("reports/v39_method.md, reports/v41_readiness.json và PROTOCOL.md")
-doc.save(out / "Bao_cao_SQLi_Guard_V1_V40.docx")
+word = out.parent / "Tai_lieu/Word"
+word.mkdir(parents=True, exist_ok=True)
+doc.save(word / "Bao_cao_SQLi_Guard_V1_V40.docx")
