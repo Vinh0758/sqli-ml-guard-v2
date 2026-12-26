@@ -52,3 +52,4 @@
 | 2026-12-24 | V40 đối chiếu 153 cặp tập, bootstrap ghép cặp 5.000 lượt cho V31 và V31b. | 376 khóa kaggle_val đã dùng trong V13. Giữ riêng frozen. Xem reports/v40_method.md. |
 | 2026-12-25 | V41 kiểm kê 182.727 mẫu, chuẩn bị 240 phiếu rà nhóm và báo cáo Word V1–V40. | Chưa chấm tập kiểm định cuối. Xem reports/v41_method.md. |
 | 2026-12-26 | V42 thử Random Forest trên sáu điểm của V31. Phát hiện thêm 31, báo nhầm thêm 73 trên tám nguồn. | Giữ V31, xem reports/v42_method.md. |
+| 2026-12-26 | V43 thử thêm 9.561 mẫu nhãn tạm vào mô hình văn bản, giữ 2.280 mẫu riêng. | Chưa thay V31. Xem reports/v43_method.md. |

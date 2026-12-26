@@ -44,7 +44,7 @@ def supplemental():
     return [rows[int(i)] for i in selected[:, 0]]
 
 
-def main():
+def collect_sets():
     v8 = old["v8"]
     ref = json.loads((ROOT / "reports/v8_training.json").read_text())
     if hashlib.sha256(v8["TRAIN"].read_bytes()).hexdigest() != ref["train_sha256"]:
@@ -87,6 +87,11 @@ def main():
             break
     if not all(s in sets for s in surveys+["dev"]):
         raise ValueError("Missing partition")
+    return sets, counts, surveys, folds
+
+
+def main():
+    sets, counts, surveys, folds = collect_sets()
     pairs = {f"{a}/{b}": len(sets[a] & sets[b]) for a, b in combinations(sets, 2)}
     train = set().union(*(s for k, s in sets.items() if k not in surveys+["kaggle_val"]))
     overlaps = {k: len(sets[k] & train) for k in surveys}

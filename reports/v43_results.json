@@ -1,0 +1,36 @@
+{
+  "weak_train": 9561,
+  "weak_test": 2280,
+  "train_shapes": 1263,
+  "test_shapes": 316,
+  "source_sha256": "1c5f323f9d06731bc161610901270d36d2b9300f0d572a89142cfaa425dc1c98",
+  "baseline": {
+    "kaggle": {
+      "tp": 122,
+      "fn": 38,
+      "fp": 0,
+      "tn": 599
+    },
+    "weak": {
+      "tp": 777,
+      "fn": 1503,
+      "fp": 0,
+      "tn": 0
+    }
+  },
+  "v43": {
+    "kaggle": {
+      "tp": 140,
+      "fn": 20,
+      "fp": 0,
+      "tn": 599
+    },
+    "weak": {
+      "tp": 2074,
+      "fn": 206,
+      "fp": 0,
+      "tn": 0
+    }
+  },
+  "model_sha256": "4e6ef1988d154e08fe2220fd57828dc7414c17c19103b882d09649724c39702a"
+}
