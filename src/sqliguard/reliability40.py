@@ -38,11 +38,11 @@ def bootstrap(y, predictions, groups, rng, repeats=5000):
     return blocks.sum(axis=0), draws
 
 
-def intervals(point, draws):
+def intervals(point, draws, candidate="v31b"):
     result = {}
     for name, values, samples in (("v31", point[0], draws[:, 0]),
-                                  ("v31b", point[1], draws[:, 1]),
-                                  ("v31b_minus_v31", point[1]-point[0], draws[:, 1]-draws[:, 0])):
+                                  (candidate, point[1], draws[:, 1]),
+                                  (candidate+"_minus_v31", point[1]-point[0], draws[:, 1]-draws[:, 0])):
         result[name] = {}
         for i, metric in enumerate(NAMES):
             valid = samples[np.isfinite(samples[:, i]), i]

@@ -1,0 +1,34 @@
+{
+  "selected": {
+    "threshold": 0.451577346791737,
+    "budget": 2,
+    "tp": 109,
+    "fp": 2
+  },
+  "sha256": "8949b725d1274490897c91a52f72cb77d2e99eb890e069ff896cb0577ca43b9d",
+  "params": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 5,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 256,
+    "n_jobs": null,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "inputs": {
+    "dev": "870c5f5e4fcf50ce052448cb7032bfca5bcd48e92764f331586aacb342295829",
+    "clinc": "b335ac702fbb5f81d48ec4efe2cac4d6db58cefea50489efc2bdb62b5fcff278"
+  }
+}

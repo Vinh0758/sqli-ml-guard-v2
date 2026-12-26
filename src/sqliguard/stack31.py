@@ -14,12 +14,14 @@ def sample_extra(x, n):
     return x[np.r_[order[:hard], random]]
 
 
-def fit_augmented(x, y, groups, split, extra, weight=1.):
+def fit_augmented(x, y, groups, split, extra, weight=1., *, estimator=None):
     if not 0 < weight <= 1:
         raise ValueError("Invalid weight")
     if set(split) != set(range(5)) or set(y) != {0, 1} or x.shape[1] != extra.shape[1]:
         raise ValueError("Invalid training data")
-    model = ExtraTreesClassifier(n_estimators=256, min_samples_leaf=5, random_state=42)
+    model = estimator
+    if model is None:
+        model = ExtraTreesClassifier(n_estimators=256, min_samples_leaf=5, random_state=42)
 
     def fit(mask):
         weights = np.r_[np.ones(mask.sum()), np.full(len(extra), weight)]
