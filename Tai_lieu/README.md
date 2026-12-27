@@ -2,7 +2,9 @@
 
 ## Báo cáo tiến độ V1
 
-- [Slide chi tiết, 15 trang](PowerPoint/SQLi_Guard_V1_Chi_tiet.pptx)
+- [Bản trình chiếu có lời thoại và ảnh PowerShell](PowerPoint/SQLi_Guard_V1_Thuyet_trinh.pptx)
+- [Lời thuyết trình 12 slide và hai phụ lục](Word/Loi_thuyet_trinh_SQLi_Guard_V1.docx)
+- [Slide chi tiết](PowerPoint/SQLi_Guard_V1_Chi_tiet.pptx)
 - [Hướng dẫn thuyết trình và lệnh huấn luyện](Word/Huong_dan_thuyet_trinh_SQLi_Guard_V1.docx)
 - [Báo cáo tiến độ](Word/Bao_cao_tien_do_SQLi_Guard_V1.docx)
 - [Slide ngắn, 7 trang](PowerPoint/Slide_tien_do_SQLi_Guard_V1.pptx)
