@@ -25,7 +25,7 @@ def compare(y, a, b):
 
 
 @threadpool_limits.wrap(limits=2)
-def main():
+def prepare():
     raw = v.ROOT / "data/raw"
     files = dict(train=v.DATA/"v7/train.csv", kaggle=v.DATA/"kaggle_val.csv",
                  weak=raw/"user_dataset/sqli_hard.csv",
@@ -65,13 +65,22 @@ def main():
     sets = {"kaggle": (features(val.Sentence), val.Label.to_numpy())}
     for name, frame in sources.items():
         d = clean(frame, blocked)
+        if name == "mendeley":
+            men_keys = d.key.reset_index(drop=True)
         blocked.update(d.key)
         sets[name] = features(d.Sentence), d.Label.to_numpy()
         print(name, len(frame), len(d), flush=True)
     x, y = features(train.Sentence), train.Label.to_numpy()
     xx = v.vstack([x, features(add.text)])
     yy = np.r_[y, np.ones(len(add), dtype=int)]
-    weights = np.r_[np.ones(len(y)), np.full(len(add), .5)].astype(np.float32)
+    return hashes, sets, men_keys, x, y, xx, yy
+
+
+@threadpool_limits.wrap(limits=2)
+def main():
+    hashes, sets, _, x, y, xx, yy = prepare()
+    prev = json.loads((v.REPORT/"v43_results.json").read_text())
+    weights = np.r_[np.ones(len(y)), np.full(len(yy)-len(y), .5)].astype(np.float32)
     runs = {}
     for seed in (42, 7, 2026):
         preds = []
