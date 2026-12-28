@@ -25,7 +25,7 @@ def compare(y, a, b):
 
 
 @threadpool_limits.wrap(limits=2)
-def prepare():
+def prepare(excluded=None):
     raw = v.ROOT / "data/raw"
     files = dict(train=v.DATA/"v7/train.csv", kaggle=v.DATA/"kaggle_val.csv",
                  weak=raw/"user_dataset/sqli_hard.csv",
@@ -70,6 +70,8 @@ def prepare():
         blocked.update(d.key)
         sets[name] = features(d.Sentence), d.Label.to_numpy()
         print(name, len(frame), len(d), flush=True)
+    if excluded is not None:
+        excluded.update(blocked)
     x, y = features(train.Sentence), train.Label.to_numpy()
     xx = v.vstack([x, features(add.text)])
     yy = np.r_[y, np.ones(len(add), dtype=int)]

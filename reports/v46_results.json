@@ -1,0 +1,533 @@
+{
+  "sha256": {
+    "train": "3a7a31844d958bfe3a3f2f904fdba9604b158b5975c5009c2c374eb716c63db4",
+    "kaggle": "634404fbae601bc15732d5b636d525acfb4a24c989536510c11ddb198ba25477",
+    "weak": "1c5f323f9d06731bc161610901270d36d2b9300f0d572a89142cfaa425dc1c98",
+    "mendeley": "042eb91d7067d2ea0858ef0e0029a266dcef65ec6157fc1a8928ec5a720e2429",
+    "viquad": "6e68a0c8fb6fa3c7f89e5b3825e3b3e96fd66913db89a9bdfcaf8fa2b5469e19",
+    "banking": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "sql_context.json": "280961458ccb74731104ae9af715797a0332327a33a210120a6884085a5c03f0",
+    "micro_train0.parquet": "9cc88cbe063cc3f1604a58f6b3c3de12c473a8c8c04e5e87508b54b32d1cf6c6",
+    "micro_val0.parquet": "b68b89ba52c48a3f7803f3969b4c7d6527d5fcee2b4aaf836e140bc88ce8ee30",
+    "micro_val1.parquet": "c593052fe75bf765fc3d192916c2bf3b9cc29394f3808b1c8a0d701eeca5378e",
+    "ojs36.csv": "f5912807a40cd7cdb301b284f1e8a670c93257e8d6773d5bd9cdbcb86c30b39f"
+  },
+  "sizes": {
+    "sql": 4000,
+    "http": 203,
+    "validation": 87
+  },
+  "micro_validation_unused": 5,
+  "runs": {
+    "42": {
+      "control": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 21,
+          "tp": 139
+        },
+        "mendeley": {
+          "tn": 13139,
+          "fp": 4196,
+          "fn": 8271,
+          "tp": 8016
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 4081
+          },
+          "other": {
+            "n": 6555,
+            "fp": 115
+          }
+        }
+      },
+      "sql": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 22,
+          "tp": 138
+        },
+        "mendeley": {
+          "tn": 15371,
+          "fp": 1964,
+          "fn": 8519,
+          "tp": 7768
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 1954
+          },
+          "other": {
+            "n": 6555,
+            "fp": 10
+          }
+        }
+      },
+      "http": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 21,
+          "tp": 139
+        },
+        "mendeley": {
+          "tn": 13156,
+          "fp": 4179,
+          "fn": 8282,
+          "tp": 8005
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 4065
+          },
+          "other": {
+            "n": 6555,
+            "fp": 114
+          }
+        }
+      },
+      "both": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 22,
+          "tp": 138
+        },
+        "mendeley": {
+          "tn": 15374,
+          "fp": 1961,
+          "fn": 8527,
+          "tp": 7760
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 1951
+          },
+          "other": {
+            "n": 6555,
+            "fp": 10
+          }
+        }
+      }
+    },
+    "7": {
+      "control": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 21,
+          "tp": 139
+        },
+        "mendeley": {
+          "tn": 13139,
+          "fp": 4196,
+          "fn": 8271,
+          "tp": 8016
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 4081
+          },
+          "other": {
+            "n": 6555,
+            "fp": 115
+          }
+        }
+      },
+      "sql": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 22,
+          "tp": 138
+        },
+        "mendeley": {
+          "tn": 15369,
+          "fp": 1966,
+          "fn": 8519,
+          "tp": 7768
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 1956
+          },
+          "other": {
+            "n": 6555,
+            "fp": 10
+          }
+        }
+      },
+      "http": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 21,
+          "tp": 139
+        },
+        "mendeley": {
+          "tn": 13172,
+          "fp": 4163,
+          "fn": 8283,
+          "tp": 8004
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 4049
+          },
+          "other": {
+            "n": 6555,
+            "fp": 114
+          }
+        }
+      },
+      "both": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 22,
+          "tp": 138
+        },
+        "mendeley": {
+          "tn": 15394,
+          "fp": 1941,
+          "fn": 8533,
+          "tp": 7754
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 1931
+          },
+          "other": {
+            "n": 6555,
+            "fp": 10
+          }
+        }
+      }
+    },
+    "2026": {
+      "control": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 21,
+          "tp": 139
+        },
+        "mendeley": {
+          "tn": 13212,
+          "fp": 4123,
+          "fn": 8287,
+          "tp": 8000
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 4010
+          },
+          "other": {
+            "n": 6555,
+            "fp": 113
+          }
+        }
+      },
+      "sql": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 22,
+          "tp": 138
+        },
+        "mendeley": {
+          "tn": 15386,
+          "fp": 1949,
+          "fn": 8528,
+          "tp": 7759
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 1939
+          },
+          "other": {
+            "n": 6555,
+            "fp": 10
+          }
+        }
+      },
+      "http": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 21,
+          "tp": 139
+        },
+        "mendeley": {
+          "tn": 13155,
+          "fp": 4180,
+          "fn": 8281,
+          "tp": 8006
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 4066
+          },
+          "other": {
+            "n": 6555,
+            "fp": 114
+          }
+        }
+      },
+      "both": {
+        "kaggle": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 22,
+          "tp": 138
+        },
+        "mendeley": {
+          "tn": 15377,
+          "fp": 1958,
+          "fn": 8527,
+          "tp": 7760
+        },
+        "viquad": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "banking": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "http": {
+          "tn": 87,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "normal_groups": {
+          "select": {
+            "n": 10780,
+            "fp": 1948
+          },
+          "other": {
+            "n": 6555,
+            "fp": 10
+          }
+        }
+      }
+    }
+  }
+}
