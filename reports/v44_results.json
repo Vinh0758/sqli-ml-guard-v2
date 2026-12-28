@@ -1,0 +1,210 @@
+{
+  "sha256": {
+    "train": "3a7a31844d958bfe3a3f2f904fdba9604b158b5975c5009c2c374eb716c63db4",
+    "kaggle": "634404fbae601bc15732d5b636d525acfb4a24c989536510c11ddb198ba25477",
+    "weak": "1c5f323f9d06731bc161610901270d36d2b9300f0d572a89142cfaa425dc1c98",
+    "mendeley": "042eb91d7067d2ea0858ef0e0029a266dcef65ec6157fc1a8928ec5a720e2429",
+    "viquad": "6e68a0c8fb6fa3c7f89e5b3825e3b3e96fd66913db89a9bdfcaf8fa2b5469e19",
+    "banking": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+  },
+  "runs": {
+    "42": {
+      "kaggle": {
+        "baseline": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 38,
+          "tp": 122
+        },
+        "v43": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 20,
+          "tp": 140
+        },
+        "fixed": 18,
+        "regressed": 0
+      },
+      "mendeley": {
+        "baseline": {
+          "tn": 14476,
+          "fp": 2859,
+          "fn": 9005,
+          "tp": 7282
+        },
+        "v43": {
+          "tn": 12779,
+          "fp": 4556,
+          "fn": 8001,
+          "tp": 8286
+        },
+        "fixed": 1016,
+        "regressed": 1709
+      },
+      "viquad": {
+        "baseline": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "v43": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "fixed": 0,
+        "regressed": 0
+      },
+      "banking": {
+        "baseline": {
+          "tn": 3079,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "v43": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "fixed": 0,
+        "regressed": 1
+      }
+    },
+    "7": {
+      "kaggle": {
+        "baseline": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 38,
+          "tp": 122
+        },
+        "v43": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 20,
+          "tp": 140
+        },
+        "fixed": 18,
+        "regressed": 0
+      },
+      "mendeley": {
+        "baseline": {
+          "tn": 14484,
+          "fp": 2851,
+          "fn": 9007,
+          "tp": 7280
+        },
+        "v43": {
+          "tn": 12780,
+          "fp": 4555,
+          "fn": 8002,
+          "tp": 8285
+        },
+        "fixed": 1016,
+        "regressed": 1715
+      },
+      "viquad": {
+        "baseline": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "v43": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "fixed": 0,
+        "regressed": 0
+      },
+      "banking": {
+        "baseline": {
+          "tn": 3079,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "v43": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "fixed": 0,
+        "regressed": 1
+      }
+    },
+    "2026": {
+      "kaggle": {
+        "baseline": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 38,
+          "tp": 122
+        },
+        "v43": {
+          "tn": 599,
+          "fp": 0,
+          "fn": 20,
+          "tp": 140
+        },
+        "fixed": 18,
+        "regressed": 0
+      },
+      "mendeley": {
+        "baseline": {
+          "tn": 14498,
+          "fp": 2837,
+          "fn": 9013,
+          "tp": 7274
+        },
+        "v43": {
+          "tn": 12881,
+          "fp": 4454,
+          "fn": 8027,
+          "tp": 8260
+        },
+        "fixed": 998,
+        "regressed": 1629
+      },
+      "viquad": {
+        "baseline": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "v43": {
+          "tn": 28209,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "fixed": 0,
+        "regressed": 0
+      },
+      "banking": {
+        "baseline": {
+          "tn": 3079,
+          "fp": 0,
+          "fn": 0,
+          "tp": 0
+        },
+        "v43": {
+          "tn": 3078,
+          "fp": 1,
+          "fn": 0,
+          "tp": 0
+        },
+        "fixed": 0,
+        "regressed": 1
+      }
+    }
+  }
+}
